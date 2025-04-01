@@ -1,6 +1,6 @@
 export default {
     plugins: {
-        tailwindcss: {},
-        autoprefixer: {},
-    },
+        'postcss-simple-vars': {},
+        '@tailwindcss/postcss': {},
+    }
 };

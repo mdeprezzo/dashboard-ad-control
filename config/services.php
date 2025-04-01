@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'facebook' => [
+        'verify_token' => env('FACEBOOK_VERIFY_TOKEN', 'under_armor_token')
+    ] 
+
 ];
