@@ -13,6 +13,10 @@
           :paginatedItems="reports" 
           @change="changePage" 
         >
+          <template #item_id="{ item }">
+            <a :href="item.listing_url" target="_blank">{{ item.item_id }}</a>
+          </template>
+
           <template #actions="{ item }">
             <div class="flex items-center justify-between">
               <EyeIcon 

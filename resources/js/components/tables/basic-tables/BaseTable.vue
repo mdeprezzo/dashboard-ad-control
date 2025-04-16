@@ -63,13 +63,16 @@
                 v-for="header in headers"
                 class="px-4 py-4 whitespace-nowrap"
               >
-                <div class="text-sm text-gray-500">
-                  {{ get(item, header.key) }}
-                </div>
+                <slot :name="header.key" v-if="$slots[header.key]" :item="item"></slot>
+                <template v-else>
+                  <div class="text-sm text-gray-500">
+                    {{ get(item, header.key) }}
+                  </div>
+                </template>
               </td>
               <template v-if="actions">
                 <td class="px-4 py-4 text-sm font-medium text-right whitespace-nowrap">
-                  <slot name="actions" :item="{ item }"></slot>
+                  <slot name="actions" :item="item"></slot>
                 </td>
               </template>
             </tr>
