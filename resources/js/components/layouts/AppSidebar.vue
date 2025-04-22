@@ -226,8 +226,9 @@ import {
   HorizontalDots,
   PageIcon,
   TableIcon,
-  ListIcon,
+  Facebook,
   PlugInIcon,
+  Stripe,
 } from "../../icons";
 import BoxCubeIcon from "@/icons/BoxCubeIcon.vue";
 import { useSidebar } from "@/composables/useSidebar";
@@ -246,37 +247,23 @@ const menuGroups = [
     ],
   },
   {
-    title: "Others",
+    title: "Impostazioni",
     items: [
       {
-        icon: PieChartIcon,
-        name: "Charts",
-        subItems: [
-          { name: "Line Chart", path: "/line-chart", pro: false },
-          { name: "Bar Chart", path: "/bar-chart", pro: false },
-        ],
+        icon: MailIcon,
+        name: "Richiami",
+        path: "/"
       },
       {
-        icon: BoxCubeIcon,
-        name: "Ui Elements",
-        subItems: [
-          { name: "Alerts", path: "/alerts", pro: false },
-          { name: "Avatars", path: "/avatars", pro: false },
-          { name: "Badge", path: "/badge", pro: false },
-          { name: "Buttons", path: "/buttons", pro: false },
-          { name: "Images", path: "/images", pro: false },
-          { name: "Videos", path: "/videos", pro: false },
-        ],
+        icon: Facebook,
+        name: "Facebook",
+        path: "/"
       },
       {
-        icon: PlugInIcon,
-        name: "Authentication",
-        subItems: [
-          { name: "Signin", path: "/signin", pro: false },
-          { name: "Signup", path: "/signup", pro: false },
-        ],
+        icon: Stripe,
+        name: "Stripe",
+        path: "/"
       },
-      // ... Add other menu items here
     ],
   },
 ];

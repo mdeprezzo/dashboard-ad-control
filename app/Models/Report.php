@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\CompliantStatusEnum;
 use Illuminate\Database\Eloquent\Model;
 
 class Report extends Model
@@ -23,7 +24,12 @@ class Report extends Model
         'platform_country',
         'platform_market',
         'platform_type',
-        'items_sold'
+        'items_sold',
+        'status',
+    ];
+
+    protected $casts = [
+        'status' => CompliantStatusEnum::class,
     ];
 
     public function seller()

@@ -1,0 +1,9 @@
+{
+  "reports": {
+    "status": {
+      "removed": "Rimosso",
+      "active": "Attivo",
+      "pending": "In verifica"
+    }
+  }
+}

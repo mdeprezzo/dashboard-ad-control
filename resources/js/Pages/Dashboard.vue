@@ -14,16 +14,22 @@
           @change="changePage" 
         >
           <template #item_id="{ item }">
-            <a :href="item.listing_url" target="_blank">{{ item.item_id }}</a>
+            <a :href="item.listing_url" target="_blank" class="hover:underline hover:text-blue-700">{{ item.item_id }}</a>
+          </template>
+
+          <template #status="{ item }">
+            <Badge :color="getStatusColor(item)">{{ t(`reports.status.${item.status ?? 'pending'}`) }}</Badge>
           </template>
 
           <template #actions="{ item }">
             <div class="flex items-center justify-between">
               <EyeIcon 
+                @click="show(item)"
                 class="cursor-pointer hover:text-red-500 text-gray-700"
               />
 
               <TrashIcon 
+                @click="toggleConfirmDeleteModal(item)"
                 class="cursor-pointer hover:text-red-500 text-gray-700"
               />
             </div>
@@ -36,12 +42,18 @@
       :show="showImportModal" 
       @close="toggleImportModal" 
     />
+    <ConfirmDeleteDialog 
+      :show="showConfirmDeleteModal"
+      @close="toggleConfirmDeleteModal"
+      :report="reportToDelete"
+    />
   </AdminLayout>
 </template>
 
 <script setup>
 import { computed, ref } from 'vue';
 import { router, usePage } from '@inertiajs/vue3';
+import { useI18n } from 'vue-i18n'
 import {
   EyeIcon,
   TrashIcon
@@ -51,9 +63,13 @@ import {
 import AdminLayout from '@/components/layouts/AdminLayout.vue'
 import BaseTable from '@/components/tables/basic-tables/BaseTable.vue';
 import Button from '@/components/ui/Button.vue';
-import ImportFormDialog from './Reports/ImportFormDialog.vue';
+import Badge from '@/components/ui/Badge.vue';
+import ImportFormDialog from '@/Pages/Reports/ImportFormDialog.vue';
+import ConfirmDeleteDialog from '@/Pages/Reports/ConfirmDeleteDialog.vue';
 
 const reports = computed(() => usePage().props.reports)
+
+const { t } = useI18n()
 
 const headers = ref([
   {
@@ -83,7 +99,11 @@ const headers = ref([
   {
     label: 'VENDITORE',
     key: 'seller.name'
-  }
+  },
+  {
+    label: 'STATO',
+    key: 'status'
+  },  
 ])
 
 const showImportModal = ref(false)
@@ -91,7 +111,35 @@ const toggleImportModal = () => {
   showImportModal.value = !showImportModal.value
 }
 
+const reportToDelete = ref({})
+const showConfirmDeleteModal = ref(false)
+const toggleConfirmDeleteModal = (item = {}) => {
+  reportToDelete.value = item
+  showConfirmDeleteModal.value = !showConfirmDeleteModal.value
+}
+
 const changePage = (page) => {
   router.visit(page)
+}
+
+const show = (item) => {
+  router.visit(route('report.show', { report: item }))
+}
+
+const deleteReport = (item) => {
+
+}
+
+const getStatusColor = (item) => {
+  switch (item.status) {
+    case 'active':
+      return 'success'
+
+    case 'removed':
+      return 'error'
+
+    default:
+      return 'warning'
+  }
 }
 </script>

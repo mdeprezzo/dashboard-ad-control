@@ -40,23 +40,9 @@ class ReportController extends Controller
      */
     public function show(Report $report)
     {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Report $report)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Report $report)
-    {
-        //
+        return Inertia::render('Reports/Show', [
+            'report' => $report->load('seller')
+        ]);
     }
 
     /**

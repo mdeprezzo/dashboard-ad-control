@@ -8,7 +8,9 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use App\Jobs\ReportDataImport;
 use Illuminate\Http\UploadedFile;
+use App\Enums\CompliantStatusEnum;
 use Illuminate\Support\Facades\Log;
+use Symfony\Component\Process\Process;
 
 class ReportService
 {
@@ -42,9 +44,31 @@ class ReportService
                 'seller_id' => $seller->id,
                 'created_at' => now(),
                 'updated_at' => now(),
+                'status' => static::checkMarketplaceAdUrl(url: $item['listing_url']),
             ];
         }
 
         Report::query()->insert($data);
+    }
+
+    public static function checkMarketplaceAdUrl(string $url): string
+    {
+        $process = new Process([
+            'node',
+            config('services.facebook.check_marketplace_ad_filepath'),
+            $url
+        ]);
+        
+        $process->run();
+    
+        $stdout = trim($process->getOutput());
+        $stderr = trim($process->getErrorOutput());
+
+        $result = trim($process->getOutput()) === 'true';         
+
+        return match ($result) {
+            false => CompliantStatusEnum::REMOVED->value,
+            default => CompliantStatusEnum::ACTIVE->value
+        };
     }
 }

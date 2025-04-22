@@ -1,36 +1,29 @@
 <?php
 
 use App\Models\Report;
+use Laravel\Dusk\Dusk;
+use Laravel\Dusk\Browser;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
+use Symfony\Component\Process\Process;
 use Illuminate\Support\Facades\Storage;
 use Spatie\SimpleExcel\SimpleExcelReader;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\WebhookController;
+use App\Services\ReportService;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/', [ReportController::class, 'index'])->name('dashboard');    
 
     Route::prefix('report')->name('report.')->group(function () {
+        Route::get('{report}', [ReportController::class, 'show'])->name('show');
         Route::post('import', [ReportController::class, 'store'])->name('import');
+        Route::delete('{report}', [ReportController::class, 'destroy'])->name('destroy');
     });
 });
 
 Route::match(['get', 'post'], '/webhook', WebhookController::class);
-
-Route::get('import', function () {
-    $pathToCsv = Storage::disk('report')->path('fa1cde80-f201-4bd7-bb25-31d72a7aab9d.xlsx');
-
-    // $rows is an instance of Illuminate\Support\LazyCollection
-    $rows = SimpleExcelReader::create($pathToCsv)->getRows();
-
-    $rows->each(function(array $rowProperties) {
-        dd($rowProperties);
-    // in the first pass $rowProperties will contain
-    // ['email' => 'john@example.com', 'first_name' => 'john']
-    });
-});
 
 Route::get('send', function () {
     $file = Storage::temporaryUrl(

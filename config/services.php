@@ -36,7 +36,9 @@ return [
     ],
 
     'facebook' => [
-        'verify_token' => env('FACEBOOK_VERIFY_TOKEN', 'under_armor_token')
+        'verify_token' => env('FACEBOOK_VERIFY_TOKEN', 'under_armor_token'),
+
+        'check_marketplace_ad_filepath' => env('FB_CHECK_MARKETPLACE_AD_FILEPATH')
     ] 
 
 ];
