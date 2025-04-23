@@ -20,7 +20,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::prefix('report')->name('report.')->group(function () {
         Route::get('{report}', [ReportController::class, 'show'])->name('show');
         Route::post('import', [ReportController::class, 'store'])->name('import');
-        Route::post('{report}', [ReportController::class, 'destroy'])->name('destroy');
+        Route::delete('{report}', [ReportController::class, 'destroy'])->name('destroy');
     });
     
     Route::put('reminder-email-templates/order-update', [ReminderEmailTemplatesController::class, 'updateOrder'])->name('reminder-email-templates.order-update');

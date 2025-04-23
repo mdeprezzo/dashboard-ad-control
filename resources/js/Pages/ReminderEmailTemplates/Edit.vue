@@ -124,7 +124,9 @@ const save = () => {
       route('reminder-email-templates.store')
     )
   } else {
-
+    form.put(
+      route('reminder-email-templates.update', { reminder_email_template: form.id })
+    )
   }
 }
 </script>

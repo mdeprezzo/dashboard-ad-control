@@ -22,7 +22,7 @@ return Application::configure(basePath: dirname(__DIR__))
         //
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        $exceptions->respond(function (Response $response, Throwable $exception, Request $request) {
+        /*$exceptions->respond(function (Response $response, Throwable $exception, Request $request) {
             if (in_array($response->getStatusCode(), [500, 503, 404])) {
                 return Inertia::render('Errors/Index', ['status' => $response->getStatusCode()])
                     ->toResponse($request)
@@ -34,5 +34,5 @@ return Application::configure(basePath: dirname(__DIR__))
             }
     
             return $response;
-        });
+        });*/
     })->create();

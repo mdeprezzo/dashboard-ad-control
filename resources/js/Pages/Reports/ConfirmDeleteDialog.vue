@@ -78,7 +78,7 @@ const close = () => {
 }
 
 const remove = () => {
-  form.delete(route('report.destroy', { report: props.report }), {
+  form.delete(route('report.destroy', { report: props.report.id }), {
     onFinish: () => close()
   })
 }

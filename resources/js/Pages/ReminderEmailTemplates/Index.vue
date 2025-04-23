@@ -21,6 +21,7 @@
       >
         <template #item="{ element }">
           <div
+            :key="element.id"
             draggable="true"
             class="p-5 bg-white border border-gray-200 cursor-pointer task rounded-xl shadow-theme-sm"
           >
@@ -40,20 +41,26 @@
               </div>
 
               <div class="space-x-2 flex items-center">
-                <PencilIcon class="cursor-pointer text-gray-700" @click="editTemplate(element)" />
-                <TrashIcon class="cursor-pointer hover:text-red-500 text-gray-700" />
+                <PencilIcon class="cursor-pointer text-gray-700 hover:text-blue-500" @click="editTemplate(element)" />
+                <TrashIcon @click="toggleConfirmDeleteModal(element)" class="cursor-pointer hover:text-red-500 text-gray-700" />
               </div>
             </div>  
           </div>      
         </template>
       </draggable>
     </div>
+
+    <ConfirmDeleteDialog 
+      :show="showConfirmDeleteModal"
+      @close="toggleConfirmDeleteModal"
+      :item="itemToDelete"
+    />    
   </AdminLayout>
 </template>
 
 <script setup lang="ts">
 import { useForm, usePage, Link, router } from '@inertiajs/vue3';
-import { computed } from 'vue';
+import { computed, ref, watch } from 'vue';
 import draggable from 'vuedraggable'
 import {
   CheckIcon,
@@ -64,6 +71,7 @@ import {
 
 import AdminLayout from '@/components/layouts/AdminLayout.vue'
 import PageBreadcrumb from '@/components/common/PageBreadcrumb.vue'
+import ConfirmDeleteDialog from '@/Pages/ReminderEmailTemplates/ConfirmDeleteDialog.vue';
 
 const reminderEmailTemplates = computed(() => usePage().props.reminderEmailTemplates)
 
@@ -88,4 +96,15 @@ const updateOrder = (payload: any) => {
 const editTemplate = (item) => {
   router.visit(route('reminder-email-templates.edit', { reminder_email_template: item.id }))
 }
+
+const itemToDelete = ref({})
+const showConfirmDeleteModal = ref(false)
+const toggleConfirmDeleteModal = (item = {}) => {
+  itemToDelete.value = item
+  showConfirmDeleteModal.value = !showConfirmDeleteModal.value
+}
+
+watch(reminderEmailTemplates, val => {
+  form.orders = val.data
+}, { deep: true })
 </script>

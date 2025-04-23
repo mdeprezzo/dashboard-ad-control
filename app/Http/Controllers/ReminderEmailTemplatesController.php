@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Inertia\Inertia;
 use Illuminate\Http\Request;
 use App\Models\ReminderEmailTemplate;
+use Illuminate\Support\Facades\Redirect;
 use App\Services\ReminderEmailTemplateService;
 use App\Http\Requests\ReminderEmailTemplates\ReminderEmailTemplateRequest;
 use App\Http\Resources\ReminderEmailTemplates\ReminderEmailTemplateResource;
@@ -40,7 +41,7 @@ class ReminderEmailTemplatesController extends Controller
     {
         ReminderEmailTemplate::create($request->validated());
 
-        return back();
+        return Redirect::route('reminder-email-templates.index');
     }
 
     /**
@@ -60,7 +61,7 @@ class ReminderEmailTemplatesController extends Controller
     {
         $reminderEmailTemplate->update($request->validated());
 
-        return back();
+        return Redirect::route('reminder-email-templates.index');
     }
 
     /**
@@ -70,7 +71,7 @@ class ReminderEmailTemplatesController extends Controller
     {
         $reminderEmailTemplate->delete();
 
-        return back();
+        return Redirect::route('reminder-email-templates.index');
     }
 
     /**
@@ -80,6 +81,6 @@ class ReminderEmailTemplatesController extends Controller
     {
         ReminderEmailTemplateService::updateOrder($request->all());
 
-        return back();
+        return Redirect::route('reminder-email-templates.index');
     }
 }
