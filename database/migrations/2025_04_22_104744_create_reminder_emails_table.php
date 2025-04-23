@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('subject');
             $table->longText('body');
             $table->unsignedInteger('order')->default(0);
+            $table->decimal('price')->default(0);
             $table->timestamps();
         });
     }

@@ -3,7 +3,9 @@
     "status": {
       "removed": "Rimosso",
       "active": "Attivo",
-      "pending": "In verifica"
+      "pending": "In verifica",
+      "payed": "Pagato",
+      "expired": "Scaduto"
     }
   }
 }

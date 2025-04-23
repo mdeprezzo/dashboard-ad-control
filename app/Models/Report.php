@@ -36,4 +36,9 @@ class Report extends Model
     {
         return $this->belongsTo(Seller::class);
     }
+
+    public function reminders()
+    {
+        return $this->hasMany(ReportReminderEmail::class);
+    }
 }

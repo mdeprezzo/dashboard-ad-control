@@ -10,6 +10,11 @@ class ReminderEmailTemplate extends Model
         'title',
         'subject',
         'body',
-        'order'
+        'order',
+        'price'
+    ];
+
+    protected $casts = [
+        'price' => 'float'
     ];
 }

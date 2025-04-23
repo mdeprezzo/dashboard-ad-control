@@ -9,8 +9,12 @@ use Illuminate\Support\Str;
 use App\Jobs\ReportDataImport;
 use Illuminate\Http\UploadedFile;
 use App\Enums\CompliantStatusEnum;
+use App\Models\ReportReminderEmail;
 use Illuminate\Support\Facades\Log;
+use App\Models\ReminderEmailTemplate;
 use Symfony\Component\Process\Process;
+use App\Enums\ReportReminderEmailStatusEnum;
+use Exception;
 
 class ReportService
 {
@@ -70,5 +74,19 @@ class ReportService
             false => CompliantStatusEnum::REMOVED->value,
             default => CompliantStatusEnum::ACTIVE->value
         };
+    }
+
+    public static function sendReminder(Report $report): void
+    {
+        $templates = ReminderEmailTemplate::orderBy('order')->get();
+        $reminders = $report->reminders;
+
+        if (! $reminders->count()) {
+            $report->reminders()->save(new ReportReminderEmail([
+                'reminder_email_template_id' => $templates->first()->id,
+                'status' => ReportReminderEmailStatusEnum::PENDING,
+                'body' => $templates->first()->body,
+            ]));
+        } 
     }
 }

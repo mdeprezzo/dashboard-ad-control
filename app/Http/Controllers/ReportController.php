@@ -41,7 +41,8 @@ class ReportController extends Controller
     public function show(Report $report)
     {
         return Inertia::render('Reports/Show', [
-            'report' => $report->load('seller')
+            'report' => $report->load('seller'),
+            'reminders' => $report->reminders()->with('template')->get()
         ]);
     }
 

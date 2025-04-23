@@ -95,7 +95,11 @@ const headers = ref([
   {
     label: 'TIPOLOGIA PIATTAFORMA',
     key: 'platform_type'
-  },    
+  }, 
+  {
+    label: 'ANNO',
+    key: 'fiscal_year'
+  },      
   {
     label: 'VENDITORE',
     key: 'seller.name'

@@ -26,7 +26,8 @@ const url = process.argv[2];
 
     const nonDisponibile = html.includes("Questo annuncio non è più disponibile") ||
                            html.includes("This ad is no longer available") ||
-                           html.includes("Marketplace Item Not Found");
+                           html.includes("Marketplace Item Not Found") ||
+                           html.includes("Spiacenti, questo contenuto non è al momento disponibile");
 
     console.log(nonDisponibile ? "false" : "true");
     await browser.close();

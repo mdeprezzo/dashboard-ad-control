@@ -1,9 +1,9 @@
 <?php
 
-use App\Http\Controllers\ReminderEmailTemplatesController;
 use App\Models\Report;
 use Laravel\Dusk\Dusk;
 use Laravel\Dusk\Browser;
+use App\Services\ReportService;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
 use Symfony\Component\Process\Process;
@@ -11,8 +11,9 @@ use Illuminate\Support\Facades\Storage;
 use Spatie\SimpleExcel\SimpleExcelReader;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\WebhookController;
-use App\Services\ReportService;
+use App\Http\Controllers\ReportReminderEmailsController;
 use Symfony\Component\HttpKernel\Exception\HttpException;
+use App\Http\Controllers\ReminderEmailTemplatesController;
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/', [ReportController::class, 'index'])->name('dashboard');    
@@ -21,6 +22,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('{report}', [ReportController::class, 'show'])->name('show');
         Route::post('import', [ReportController::class, 'store'])->name('import');
         Route::delete('{report}', [ReportController::class, 'destroy'])->name('destroy');
+
+        Route::prefix('{report}/reminders')->name('report-reminders.')->group(function () {
+            Route::post('/', [ReportReminderEmailsController::class, 'store'])->name('store');
+        });
     });
     
     Route::put('reminder-email-templates/order-update', [ReminderEmailTemplatesController::class, 'updateOrder'])->name('reminder-email-templates.order-update');

@@ -24,7 +24,8 @@ class ReminderEmailTemplateRequest extends FormRequest
         return [
             'title' => 'required',
             'subject' => 'required',
-            'body' => 'required|max:3000'
+            'body' => 'required|max:3000',
+            'price' => 'required'
         ];
     }
 }

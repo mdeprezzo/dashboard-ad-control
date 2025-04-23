@@ -57,26 +57,26 @@
             </tr>
           </thead>
           <tbody class="divide-y divide-gray-700">
-            <template v-if="paginatedItems.data.length > 0">
-            <tr v-for="item in paginatedItems.data" :key="item.id">
-              <td 
-                :key="`td-${header.key}`"
-                v-for="header in headers"
-                class="px-4 py-4 whitespace-nowrap"
-              >
-                <slot :name="header.key" v-if="$slots[header.key]" :item="item"></slot>
-                <template v-else>
-                  <div class="text-sm text-gray-500">
-                    {{ get(item, header.key) }}
-                  </div>
-                </template>
-              </td>
-              <template v-if="actions">
-                <td class="px-4 py-4 text-sm font-medium text-right whitespace-nowrap">
-                  <slot name="actions" :item="item"></slot>
+            <template v-if="mappedItems.length > 0">
+              <tr v-for="item in mappedItems" :key="item.id">
+                <td 
+                  :key="`td-${header.key}`"
+                  v-for="header in headers"
+                  class="px-4 py-4 whitespace-nowrap"
+                >
+                  <slot :name="header.key" v-if="$slots[header.key]" :item="item"></slot>
+                  <template v-else>
+                    <div class="text-sm text-gray-500">
+                      {{ get(item, header.key) }}
+                    </div>
+                  </template>
                 </td>
-              </template>
-            </tr>
+                <template v-if="actions">
+                  <td class="px-4 py-4 text-sm font-medium text-right whitespace-nowrap">
+                    <slot name="actions" :item="item"></slot>
+                  </td>
+                </template>
+              </tr>
             </template>
             <template v-else>
               <tr>
@@ -89,7 +89,7 @@
     </div>
 
     <!-- Pagination -->
-    <template v-if="paginatedItems.total > 0">
+    <template v-if="paginationData?.total > 0">
       <div class="px-6 py-4 border-t border-white/[0.05]">
         <div class="flex items-center justify-between">
           <button
@@ -182,6 +182,7 @@ import { cloneDeep, get } from 'lodash'
 const props = defineProps({
   headers: Array,
   paginatedItems: Object,
+  items: Array,
   title: String,
   actions: {
     type: Boolean,
@@ -200,6 +201,10 @@ const innerLinks = computed(() => {
     return []
   }
 })
+
+const mappedItems = computed(() => props.paginatedItems?.data ?? props.items)
+
+const paginationData = computed(() => props.paginatedItems ?? { total: 0 })
 
 const prevPage = () => {
   emit('change', props.paginatedItems.prev_page_url)
