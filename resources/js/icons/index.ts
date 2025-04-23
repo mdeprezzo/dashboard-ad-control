@@ -48,6 +48,24 @@ import BellIcon from "./BellIcon.vue";
 import BarChartIcon from "./BarChartIcon.vue";
 import Facebook from "./Facebook.vue";
 import Stripe from "./Stripe.vue";
+import PictureIcon from "./PictureIcon.vue";
+import UnorderedListIcon from "./UnorderedList.vue"
+import OrderedListIcon from "./OrderedList.vue"
+import UnderlineIcon from "./UnderlineIcon.vue"
+import BoldIcon from "./BoldIcon.vue"
+import ItalicIcon from "./ItalicIcon.vue"
+import StrikeIcon from "./StrikeIcon.vue"
+import HighlighterIcon from "./HighlighterIcon.vue"
+import CodeIcon from "./CodeIcon.vue"
+import EraserIcon from "./EraserIcon.vue"
+import ParagraphIcon from "./ParagraphIcon.vue"
+import CodeSquareIcon from "./CodeSquareIcon.vue"
+import QuoteIcon from "./QuoteIcon.vue"
+import HorizontalRuleIcon from "./HorizontalRuleIcon.vue"
+import TextWrapIcon from "./TextWrapIcon.vue"
+import UndoIcon from "./UndoIcon.vue"
+import RedoIcon from "./RedoIcon.vue"
+import PencilIcon from "./PencilIcon.vue"
 
 export {
   BellIcon,
@@ -100,4 +118,22 @@ export {
   DraftIcon,
   Facebook,
   Stripe,
+  PictureIcon,
+  UnorderedListIcon,
+  OrderedListIcon,
+  UnderlineIcon,
+  BoldIcon,
+  ItalicIcon,
+  StrikeIcon,
+  HighlighterIcon,
+  CodeIcon,
+  EraserIcon,
+  ParagraphIcon,
+  CodeSquareIcon,
+  QuoteIcon,
+  HorizontalRuleIcon,
+  TextWrapIcon,
+  UndoIcon,
+  RedoIcon,
+  PencilIcon,
 };

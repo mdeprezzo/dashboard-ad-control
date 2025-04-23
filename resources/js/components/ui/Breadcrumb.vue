@@ -2,24 +2,38 @@
   <nav>
     <ol :class="['flex flex-wrap items-center', variant === 'dotted' ? 'gap-2' : 'gap-1.5']">
       <li v-for="(item, index) in items" :key="index" class="flex items-center gap-1.5">
-        <span v-if="index > 0" class="text-gray-500 dark:text-gray-400">
+        <span v-if="index > 0" class="text-gray-500">
           <component :is="renderSeparator" />
         </span>
-        <component
-          :is="item.href ? 'Link' : 'span'"
+        <Link
+          v-if="item.href"
           :href="item.href"
           :class="[
             'flex items-center gap-1 text-sm',
             item.href
-              ? 'text-gray-500 hover:text-brand-500 dark:text-gray-400 dark:hover:text-brand-400'
-              : 'text-gray-800 dark:text-white/90',
+              ? 'text-gray-500 hover:text-brand-500'
+              : 'text-gray-800',
+          ]"          
+        >
+          <span v-if="index === 0 && variant === 'withIcon'">
+            <HomeIcon />
+          </span>
+          {{ item.label }}
+        </Link>
+        <span
+          v-else
+          :class="[
+            'flex items-center gap-1 text-sm',
+            item.href
+              ? 'text-gray-500 hover:text-brand-500'
+              : 'text-gray-800',
           ]"
         >
           <span v-if="index === 0 && variant === 'withIcon'">
             <HomeIcon />
           </span>
           {{ item.label }}
-        </component>
+        </span>
       </li>
     </ol>
   </nav>

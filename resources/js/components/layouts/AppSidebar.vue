@@ -252,7 +252,7 @@ const menuGroups = [
       {
         icon: MailIcon,
         name: "Richiami",
-        path: "/"
+        path: route('reminder-email-templates.index')
       },
       {
         icon: Facebook,

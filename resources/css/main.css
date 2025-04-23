@@ -761,3 +761,43 @@ span.flatpickr-weekday,
 .edit-button {
   @apply flex w-full items-center justify-center gap-2 rounded-full border border-gray-300 bg-white px-4 py-3 text-sm font-medium text-gray-700 shadow-theme-xs hover:bg-gray-50 hover:text-gray-800 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-white/[0.03] dark:hover:text-gray-200 lg:inline-flex lg:w-auto;
 }
+
+.heading-dropdown {
+  .v-popper__inner {
+    @apply !rounded-tr-xl;
+  }
+}
+.mention {
+  @apply bg-[#E2EEF4] px-2 py-1 rounded-md text-sm font-semibold;
+}
+
+.bb-base-text-editor-btn {
+  @apply border-gray-200 border transition-all p-1 rounded-md hover:text-blue-500 hover:bg-gray-200;
+
+  &.is-active {
+    @apply text-blue-500 bg-gray-200;
+  }
+}
+
+.bb-base-text-editor-content {
+  @apply flex flex-col p-4 min-h-96 flex-auto;
+
+  & > div {
+    @apply flex flex-col flex-auto;
+  }
+
+  & > div:first-of-type>div:first-of-type {
+    @apply min-h-[500px] ring-0 outline-0; 
+  }
+
+  ol, ul {
+    @apply pl-6
+  }
+  ol {
+    list-style-type: decimal;
+  }
+
+  ul {
+    list-style-type: disc;
+  }
+}

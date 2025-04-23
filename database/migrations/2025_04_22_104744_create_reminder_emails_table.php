@@ -11,8 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('reminder_emails', function (Blueprint $table) {
+        Schema::create('reminder_email_templates', function (Blueprint $table) {
             $table->id();
+            $table->string('title');
             $table->string('subject');
             $table->longText('body');
             $table->unsignedInteger('order')->default(0);
@@ -25,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('reminder_emails');
+        Schema::dropIfExists('reminder_email_templates');
     }
 };

@@ -25,8 +25,16 @@
     "vue-tsc": "^2.0.24"
   },
   "dependencies": {
+    "@tiptap/extension-highlight": "^2.11.7",
+    "@tiptap/extension-image": "^2.11.7",
+    "@tiptap/extension-mention": "^2.11.7",
+    "@tiptap/extension-underline": "^2.11.7",
+    "@tiptap/pm": "^2.11.7",
+    "@tiptap/starter-kit": "^2.11.7",
+    "@tiptap/vue-3": "^2.11.7",
     "lodash": "^4.17.21",
     "playwright": "^1.51.1",
-    "vue-i18n": "^10.0.7"
+    "vue-i18n": "^10.0.7",
+    "vuedraggable": "^4.1.0"
   }
 }

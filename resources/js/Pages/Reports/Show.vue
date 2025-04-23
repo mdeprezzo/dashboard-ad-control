@@ -7,11 +7,6 @@
         <div class="p-5 mb-6 border border-gray-200 rounded-2xl lg:p-6">
           <div class="flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
             <div class="flex flex-col items-center w-full gap-6 xl:flex-row">
-              <div
-                class="w-20 h-20 overflow-hidden border border-gray-200 rounded-full dark:border-gray-800"
-              >
-                <img src="/images/user/owner.jpg" alt="user" />
-              </div>
               <div class="order-3 xl:order-2">
                 <h4
                   class="mb-2 text-lg font-semibold text-center text-gray-800 xl:text-left"

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ReminderEmailTemplatesController;
 use App\Models\Report;
 use Laravel\Dusk\Dusk;
 use Laravel\Dusk\Browser;
@@ -19,8 +20,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::prefix('report')->name('report.')->group(function () {
         Route::get('{report}', [ReportController::class, 'show'])->name('show');
         Route::post('import', [ReportController::class, 'store'])->name('import');
-        Route::delete('{report}', [ReportController::class, 'destroy'])->name('destroy');
+        Route::post('{report}', [ReportController::class, 'destroy'])->name('destroy');
     });
+    
+    Route::put('reminder-email-templates/order-update', [ReminderEmailTemplatesController::class, 'updateOrder'])->name('reminder-email-templates.order-update');
+    Route::resource('reminder-email-templates', ReminderEmailTemplatesController::class)->except('show');
 });
 
 Route::match(['get', 'post'], '/webhook', WebhookController::class);

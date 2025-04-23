@@ -1,0 +1,91 @@
+<template>
+  <AdminLayout>
+    <PageBreadcrumb pageTitle="Lista template" />
+
+    <div class="grid gap-4">
+      <div class="flex justify-end">
+        <Link 
+          :href="route('reminder-email-templates.create')" 
+          class="inline-flex items-center justify-center font-medium gap-2 rounded-lg transition px-5 py-3.5 text-sm bg-brand-500 text-white shadow-theme-xs hover:bg-brand-600 disabled:bg-brand-300"
+        >
+          Nuovo template
+        </Link>
+      </div>
+
+      <draggable
+        v-model="form.orders"
+        :group="{ name: 'tasks', pull: true, put: true }"
+        item-key="id"
+        class="space-y-4"
+        @change="updateOrder"
+      >
+        <template #item="{ element }">
+          <div
+            draggable="true"
+            class="p-5 bg-white border border-gray-200 cursor-pointer task rounded-xl shadow-theme-sm"
+          >
+            <div class="flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
+              <div class="flex items-center w-full gap-4">
+                <span class="text-gray-400">
+                  <MenuIcon class="w-5 h-5" />
+                </span>
+                <label :for="`taskCheckbox${element.id}`" class="w-full cursor-pointer">
+                  <div class="relative">
+                    <p class="-mt-0.5 text-base text-gray-800">
+                      {{ element.title }}
+                    </p>
+                    <p class="text-sm text-gray-400">{{ element.subject }}</p>
+                  </div>
+                </label>
+              </div>
+
+              <div class="space-x-2 flex items-center">
+                <PencilIcon class="cursor-pointer text-gray-700" @click="editTemplate(element)" />
+                <TrashIcon class="cursor-pointer hover:text-red-500 text-gray-700" />
+              </div>
+            </div>  
+          </div>      
+        </template>
+      </draggable>
+    </div>
+  </AdminLayout>
+</template>
+
+<script setup lang="ts">
+import { useForm, usePage, Link, router } from '@inertiajs/vue3';
+import { computed } from 'vue';
+import draggable from 'vuedraggable'
+import {
+  CheckIcon,
+  MenuIcon,
+  TrashIcon,
+  PencilIcon,
+} from "../../icons";
+
+import AdminLayout from '@/components/layouts/AdminLayout.vue'
+import PageBreadcrumb from '@/components/common/PageBreadcrumb.vue'
+
+const reminderEmailTemplates = computed(() => usePage().props.reminderEmailTemplates)
+
+const form = useForm({
+  orders: reminderEmailTemplates.value?.data,
+  moved: null
+})
+
+const updateOrder = (payload: any) => {
+  form.moved = payload.moved
+  
+  form.orders.forEach((o, i) => o.order = i)
+
+  form.put(
+    route('reminder-email-templates.order-update'),
+    {
+      only: ['reminderEmailTemplates']
+    }
+  )
+}
+
+const editTemplate = (item) => {
+  router.visit(route('reminder-email-templates.edit', { reminder_email_template: item.id }))
+}
+</script>
