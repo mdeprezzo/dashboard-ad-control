@@ -2,10 +2,14 @@
 
 namespace App\Services;
 
+use Exception;
 use App\Models\Report;
 use App\Models\Seller;
+use App\Models\ReportItem;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
+use App\Enums\PlatformsEnum;
+use App\Jobs\ReportDataStore;
 use App\Jobs\ReportDataImport;
 use Illuminate\Http\UploadedFile;
 use App\Enums\CompliantStatusEnum;
@@ -13,8 +17,9 @@ use App\Models\ReportReminderEmail;
 use Illuminate\Support\Facades\Log;
 use App\Models\ReminderEmailTemplate;
 use Symfony\Component\Process\Process;
+use App\Enums\ReportImportStatusesEnum;
+use Spatie\SimpleExcel\SimpleExcelReader;
 use App\Enums\ReportReminderEmailStatusEnum;
-use Exception;
 
 class ReportService
 {
@@ -32,10 +37,43 @@ class ReportService
         ReportDataImport::dispatch(path: $path);
     }
 
-    public static function save(array $items = []): void
+    public static function handleImport(string $fullPath, int $chunkSize = 10)
+    {
+
+        $report = Report::create([
+            'code' => __('RPT-UNDERARMOR_:date', ['date' => now()->format('d-m-Y')]),
+            'status' => ReportImportStatusesEnum::PENDING
+        ]);
+
+        SimpleExcelReader::create(file: $fullPath)
+            ->headersToSnakeCase()
+            ->getRows()
+            ->filter(function(array $row) {
+                return 
+                    Str::lower($row['complaint_status']) !== CompliantStatusEnum::REMOVED->value &&
+                    Str::lower($row['platform']) == PlatformsEnum::FACEBOOK->value;
+            })
+            ->reduce(function($chunks, $row) use ($chunkSize, $report) {
+                // Aggiungi la riga al chunk corrente
+                $chunks[] = $row;
+        
+                // Se il chunk ha raggiunto la dimensione desiderata, esegui l'azione (ad esempio, dispatch del job)
+                if (count($chunks) >= $chunkSize) {
+                    // Dispatch del job per il chunk
+                    ReportDataStore::dispatch(report: $report, items: $chunks);
+        
+                    // Resetta il chunk per iniziarne uno nuovo
+                    $chunks = [];
+                }
+        
+                return $chunks;
+            }, []); // Inizializza il chunk vuoto        
+    }
+
+    public static function saveItems(Report $report, array $items = []): void
     {   
         $data = [];
-        $fillable = (new Report())->getFillable();
+        $fillable = (new ReportItem())->getFillable();
 
         foreach ($items as $item) {
             $seller = Seller::firstOrCreate(
@@ -46,13 +84,14 @@ class ReportService
             $data[] = [
                 ...Arr::only($item, $fillable),
                 'seller_id' => $seller->id,
+                'report_id' => $report->id,
                 'created_at' => now(),
                 'updated_at' => now(),
                 'status' => static::checkMarketplaceAdUrl(url: $item['listing_url']),
             ];
         }
 
-        Report::query()->insert($data);
+        ReportItem::query()->insert($data);
     }
 
     public static function checkMarketplaceAdUrl(string $url): string
@@ -75,18 +114,39 @@ class ReportService
             default => CompliantStatusEnum::ACTIVE->value
         };
     }
-
-    public static function sendReminder(Report $report): void
+    
+    public static function handleReminders(ReportItem $reportItem): void
     {
         $templates = ReminderEmailTemplate::orderBy('order')->get();
-        $reminders = $report->reminders;
+        $reminders = $reportItem->reminders;
 
         if (! $reminders->count()) {
-            $report->reminders()->save(new ReportReminderEmail([
+            $reportItem->reminders()->save(new ReportReminderEmail([
                 'reminder_email_template_id' => $templates->first()->id,
                 'status' => ReportReminderEmailStatusEnum::PENDING,
                 'body' => $templates->first()->body,
             ]));
-        } 
+        } else {
+            $reminder = $reminders->last();
+
+            $status = match ($reminder->expired_at->isPast() && $reminder->status === ReportReminderEmailStatusEnum::PENDING) {
+                true => ReportReminderEmailStatusEnum::EXPIRED,
+                default => $reminder->status
+            };
+
+            $reminder->update([
+                'status' => $status
+            ]);
+
+            if ($status === ReportReminderEmailStatusEnum::EXPIRED) {
+                if ($nextReminderTemplate = $templates->firstWhere('order', $reminder->order + 1)) {
+                    $reportItem->reminders()->save(new ReportReminderEmail([
+                        'reminder_email_template_id' => $nextReminderTemplate->id,
+                        'status' => ReportReminderEmailStatusEnum::PENDING,
+                        'body' => $nextReminderTemplate->body,
+                    ]));                    
+                }
+            }        
+        }
     }
 }

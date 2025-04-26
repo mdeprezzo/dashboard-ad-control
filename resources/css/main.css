@@ -801,3 +801,9 @@ span.flatpickr-weekday,
     list-style-type: disc;
   }
 }
+
+.tiptap {
+  a {
+    @apply cursor-pointer text-blue-500 hover:underline;
+  }
+}

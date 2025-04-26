@@ -1,132 +1,133 @@
 <template>
   <AdminLayout>
-    <PageBreadcrumb :pageTitle="`Dettaglio report ${report.item_id }`" />
+    <PageBreadcrumb :pageTitle="`Report ${report.code}`" />
 
-    <div class="flex justify-end mb-4">
-      <Button @click="startProcess" :disabled="form.processing">Invia lettera di richiamo</Button>
-    </div>
-
-    <div class="grid grid-cols-1 gap-4 md:gap-6">
-      <ComponentCard>
-        <template #header>
-          <div class="flex justify-between items-center">
-            <h3 class="text-base font-medium text-gray-800">Dettagli annuncio</h3>
-            <Badge :color="getStatusColor">{{ t(`reports.status.${report.status ?? 'pending'}`) }}</Badge>
-          </div>
-        </template>
-        <div class="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-7 2xl:gap-x-32">
-          <div>
-            <p class="mb-2 text-xs leading-normal text-gray-500">Categoria</p>
-            <p class="text-sm font-medium text-gray-800">{{ report.product_detailed_category_model }}</p>
-          </div>
-
-          <div>
-            <p class="mb-2 text-xs leading-normal text-gray-500">Url annuncio</p>
-            <p class="text-sm font-medium text-gray-800"><a :href="report.listing_url" target="_new" class="hover:text-blue-500">{{ report.listing_url }}</a></p>
-          </div>
-
-          <div>
-            <p class="mb-2 text-xs leading-normal text-gray-500">
-              Anno fiscale
-            </p>
-            <p class="text-sm font-medium text-gray-800">
-              {{ report.fiscal_year }}
-            </p>
-          </div>
-
-          <div>
-            <p class="mb-2 text-xs leading-normal text-gray-500">Nazione piattaforma</p>
-            <p class="text-sm font-medium text-gray-800">{{ report.platform_country }}</p>
-          </div>
-
-          <div>
-            <p class="mb-2 text-xs leading-normal text-gray-500">Piattaforma</p>
-            <p class="text-sm font-medium text-gray-800">{{ report.platform_online_environment }}</p>
-          </div>
-
-          <div>
-            <p class="mb-2 text-xs leading-normal text-gray-500">Tipologia piattaforma</p>
-            <p class="text-sm font-medium text-gray-800">{{ report.platform_type }}</p>
-          </div>          
-        </div>
-      </ComponentCard>  
-
-      <ComponentCard title="Dettagli venditore">
-        <h4
-          class="mb-2 text-lg font-semibold text-center text-gray-800 xl:text-left"
-        >
-          {{ report.seller?.name }}
-        </h4>
-        <div
-          class="flex flex-col items-center gap-1 text-center xl:flex-row xl:gap-3 xl:text-left"
-        >
-          <p class="text-sm text-gray-500">{{ report.seller.country }}</p>
-        </div>
-      </ComponentCard>      
-      
-      <ComponentCard title="Avanzamento pratica">
+    <div class="grid grid-cols-12 gap-4 md:gap-6">
+      <div class="col-span-12">
         <BaseTable 
           :headers="headers"
-          :items="reminders" 
+          :paginatedItems="reportItems" 
+          @change="changePage" 
         >
+          <template #item_id="{ item }">
+            <a :href="item.listing_url" target="_blank" class="hover:underline hover:text-blue-700">{{ item.item_id }}</a>
+          </template>
+
           <template #status="{ item }">
-            <Badge :color="getReminderStatusColor(item)">{{ t(`reports.status.${item.status ?? 'pending'}`) }}</Badge>
+            <Badge :color="getStatusColor(item)">{{ t(`reports.status.${item.status ?? 'pending'}`) }}</Badge>
           </template>
-
-          <template #expired_at="{ item }">
-            {{ dayjs(item.expired_at).format('DD/MM/YYYY HH:mm:ss') }}
-          </template>
-
-          <template #created_at="{ item }">
-            {{ dayjs(item.created_at).format('DD/MM/YYYY HH:mm:ss') }}
-          </template>          
 
           <template #actions="{ item }">
             <div class="flex items-center justify-between">
               <EyeIcon 
-                @click="toggleReminderModal(item)"
-                class="cursor-pointer hover:text-blue-500 text-gray-700"
+                @click="show(item)"
+                class="cursor-pointer hover:text-red-500 text-gray-700"
+              />
+
+              <TrashIcon 
+                @click="toggleConfirmDeleteModal(item)"
+                class="cursor-pointer hover:text-red-500 text-gray-700"
               />
             </div>
           </template>
         </BaseTable>
-      </ComponentCard>
+      </div>
     </div>
     
-    <ReminderDetailDialog 
-      :show="showReminderModal" 
-      @close="toggleReminderModal"     
-      :reminder="selectedReminder"
+    <ImportFormDialog 
+      :show="showImportModal" 
+      @close="toggleImportModal" 
+    />
+    <ConfirmDeleteDialog 
+      :show="showConfirmDeleteModal"
+      @close="toggleConfirmDeleteModal"
+      :report="reportToDelete"
     />
   </AdminLayout>
 </template>
 
 <script setup>
-import { router, useForm, usePage } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
+import { router, usePage } from '@inertiajs/vue3';
 import { useI18n } from 'vue-i18n'
-import dayjs from 'dayjs';
 import {
   EyeIcon,
+  TrashIcon
 } from "@/icons";
 
 import AdminLayout from '@/components/layouts/AdminLayout.vue'
-import PageBreadcrumb from '@/components/common/PageBreadcrumb.vue'
-import Badge from '@/components/ui/Badge.vue';
-import ComponentCard from '@/components/common/ComponentCard.vue'
 import BaseTable from '@/components/tables/basic-tables/BaseTable.vue';
-import Button from '@/components/ui/Button.vue';
-import ReminderDetailDialog from '@/Pages/Reports/ReminderDetailDialog.vue'
+import Badge from '@/components/ui/Badge.vue';
+import ImportFormDialog from '@/Pages/Reports/ImportFormDialog.vue';
+import ConfirmDeleteDialog from '@/Pages/Reports/ConfirmDeleteDialog.vue';
+import PageBreadcrumb from '@/components/common/PageBreadcrumb.vue'
+
+const report = computed(() => usePage().props.report)
+const reportItems = computed(() => usePage().props.reportItems)
 
 const { t } = useI18n()
 
-const report = computed(() => usePage().props.report)
-const reminders = computed(() => usePage().props.reminders)
+const headers = ref([
+  {
+    label: 'ID',
+    key: 'item_id'
+  },
+  {
+    label: 'CATEGORIA',
+    key: 'product_detailed_category_model'
+  },
+  {
+    label: 'PIATTAFORMA',
+    key: 'platform'
+  },
+  {
+    label: 'NAZIONE PIATTAFORMA',
+    key: 'platform_country'
+  },
+  {
+    label: 'MERCATO PIATTAFORMA',
+    key: 'platform_market'
+  },  
+  {
+    label: 'TIPOLOGIA PIATTAFORMA',
+    key: 'platform_type'
+  }, 
+  {
+    label: 'ANNO',
+    key: 'fiscal_year'
+  },      
+  {
+    label: 'VENDITORE',
+    key: 'seller.name'
+  },
+  {
+    label: 'STATO',
+    key: 'status'
+  },  
+])
 
-const form = useForm({})
+const showImportModal = ref(false)
+const toggleImportModal = () => {
+  showImportModal.value = !showImportModal.value
+}
 
-const getStatusColor = computed(() => {
-  switch (report.value.status) {
+const reportToDelete = ref({})
+const showConfirmDeleteModal = ref(false)
+const toggleConfirmDeleteModal = (item = {}) => {
+  reportToDelete.value = item
+  showConfirmDeleteModal.value = !showConfirmDeleteModal.value
+}
+
+const changePage = (page) => {
+  router.visit(page)
+}
+
+const show = (item) => {
+  router.visit(route('reports.show', { report: item }))
+}
+
+const getStatusColor = (item) => {
+  switch (item.status) {
     case 'active':
       return 'success'
 
@@ -136,57 +137,5 @@ const getStatusColor = computed(() => {
     default:
       return 'warning'
   }
-})
-
-const getReminderStatusColor = (item) => {
-  switch (item.status) {
-    case 'payed':
-      return 'success'
-
-    case 'expired':
-      return 'error'
-
-    default:
-      return 'warning'
-  }  
-}
-
-const headers = ref([
-  {
-    label: 'ID',
-    key: 'id'
-  },
-  {
-    label: 'Titolo',
-    key: 'template.title'
-  },  
-  {
-    label: 'STATO',
-    key: 'status'
-  },  
-  {
-    label: 'SCADENZA',
-    key: 'expired_at'
-  },  
-  {
-    label: 'INVIATO IL',
-    key: 'created_at'
-  },    
-])
-
-const startProcess = () => {
-  form.post(
-    route('report.report-reminders.store', { report: report.value.id }),
-    {
-      only: ['reminders']
-    }
-  )
-}
-
-const selectedReminder = ref({})
-const showReminderModal = ref(false)
-const toggleReminderModal = (item) => {
-  selectedReminder.value = item
-  showReminderModal.value = !showReminderModal.value
 }
 </script>

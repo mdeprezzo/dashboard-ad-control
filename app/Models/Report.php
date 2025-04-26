@@ -2,43 +2,24 @@
 
 namespace App\Models;
 
-use App\Enums\CompliantStatusEnum;
+use App\Models\ReportItem;
+use App\Enums\ReportImportStatusesEnum;
 use Illuminate\Database\Eloquent\Model;
+use App\Enums\ReportReminderEmailStatusEnum;
 
 class Report extends Model
 {
     protected $fillable = [
-        'item_id',
-        'product_detailed_category_model',
-        'listing_url',
-        'seller_id',
-        'price',
-        'price_eur',
-        'price_converted',
-        'revenues_eur',
-        'revenues_converted',
-        'fiscal_year',
-        'retrieval_method',
-        'platform',
-        'platform_online_environment',
-        'platform_country',
-        'platform_market',
-        'platform_type',
-        'items_sold',
-        'status',
+        'code',
+        'status'
     ];
 
     protected $casts = [
-        'status' => CompliantStatusEnum::class,
+        'status' => ReportImportStatusesEnum::class,
     ];
-
-    public function seller()
+ 
+    public function items()
     {
-        return $this->belongsTo(Seller::class);
-    }
-
-    public function reminders()
-    {
-        return $this->hasMany(ReportReminderEmail::class);
+        return $this->hasMany(ReportItem::class);
     }
 }

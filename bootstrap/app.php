@@ -3,9 +3,11 @@
 use Inertia\Inertia;
 use Illuminate\Http\Request;
 use Illuminate\Foundation\Application;
+use Illuminate\Console\Scheduling\Schedule;
 use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use App\Console\Commands\ReportReminderHandlerCommand;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -21,8 +23,11 @@ return Application::configure(basePath: dirname(__DIR__))
 
         //
     })
+    ->withSchedule(function (Schedule $schedule) {
+        $schedule->command(ReportReminderHandlerCommand::class)->timezone('Europe/Rome')->daily();
+    })
     ->withExceptions(function (Exceptions $exceptions) {
-        /*$exceptions->respond(function (Response $response, Throwable $exception, Request $request) {
+        $exceptions->respond(function (Response $response, Throwable $exception, Request $request) {
             if (in_array($response->getStatusCode(), [500, 503, 404])) {
                 return Inertia::render('Errors/Index', ['status' => $response->getStatusCode()])
                     ->toResponse($request)
@@ -34,5 +39,5 @@ return Application::configure(basePath: dirname(__DIR__))
             }
     
             return $response;
-        });*/
+        });
     })->create();

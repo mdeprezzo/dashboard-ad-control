@@ -14,11 +14,12 @@ use App\Http\Controllers\WebhookController;
 use App\Http\Controllers\ReportReminderEmailsController;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use App\Http\Controllers\ReminderEmailTemplatesController;
+use App\Http\Controllers\SellersController;
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/', [ReportController::class, 'index'])->name('dashboard');    
 
-    Route::prefix('report')->name('report.')->group(function () {
+    Route::prefix('reports')->name('reports.')->group(function () {
         Route::get('{report}', [ReportController::class, 'show'])->name('show');
         Route::post('import', [ReportController::class, 'store'])->name('import');
         Route::delete('{report}', [ReportController::class, 'destroy'])->name('destroy');
@@ -30,6 +31,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     
     Route::put('reminder-email-templates/order-update', [ReminderEmailTemplatesController::class, 'updateOrder'])->name('reminder-email-templates.order-update');
     Route::resource('reminder-email-templates', ReminderEmailTemplatesController::class)->except('show');
+
+    Route::resource('sellers', SellersController::class)->except(['create', 'edit']);
 });
 
 Route::match(['get', 'post'], '/webhook', WebhookController::class);

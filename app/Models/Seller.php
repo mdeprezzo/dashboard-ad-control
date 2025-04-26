@@ -12,8 +12,8 @@ class Seller extends Model
         'country',
     ];
 
-    public function reports()
+    public function items()
     {
-        return $this->hasMany(Report::class);
+        return $this->hasMany(ReportItem::class);
     }
 }

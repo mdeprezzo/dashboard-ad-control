@@ -28,31 +28,9 @@ class ReportDataImport implements ShouldQueue
      */
     public function handle(): void
     {
-        $chunkSize = $this->chunkSize;
-        $fullPath = Storage::disk('local')->path($this->path);
-
-        SimpleExcelReader::create(file: $fullPath)
-            ->headersToSnakeCase()
-            ->getRows()
-            ->filter(function(array $row) {
-                return 
-                    Str::lower($row['complaint_status']) !== CompliantStatusEnum::REMOVED->value &&
-                    Str::lower($row['platform']) == PlatformsEnum::FACEBOOK->value;
-            })
-            ->reduce(function($chunks, $row) use ($chunkSize) {
-                // Aggiungi la riga al chunk corrente
-                $chunks[] = $row;
-        
-                // Se il chunk ha raggiunto la dimensione desiderata, esegui l'azione (ad esempio, dispatch del job)
-                if (count($chunks) >= $chunkSize) {
-                    // Dispatch del job per il chunk
-                    ReportDataStore::dispatch(items: $chunks);
-        
-                    // Resetta il chunk per iniziarne uno nuovo
-                    $chunks = [];
-                }
-        
-                return $chunks;
-            }, []); // Inizializza il chunk vuoto
+        ReportService::handleImport(
+            fullPath: Storage::disk('local')->path($this->path), 
+            chunkSize: $this->chunkSize
+        );
     }
 }

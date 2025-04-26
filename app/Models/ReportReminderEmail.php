@@ -35,13 +35,13 @@ class ReportReminderEmail extends Model
         return $this->belongsTo(ReminderEmailTemplate::class, 'reminder_email_template_id');
     }
 
-    public function report()
+    public function reportItem()
     {
-        return $this->belongsTo(Report::class);
+        return $this->belongsTo(ReportItem::class);
     }
 
     public function setExpiredAt()
     {
-        $this->expired_at = now()->addDays(config('under-armor.reminder.expires_in'));
+        $this->expired_at = now()->addDays(value: (int) config('under-armor.reminder.expires_in'));
     }
 }

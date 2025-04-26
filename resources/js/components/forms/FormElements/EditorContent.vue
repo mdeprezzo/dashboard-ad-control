@@ -63,6 +63,18 @@
           <HighlighterIcon />
         </button>
         <button
+          v-if="!hide.includes('link')"
+          :class="{ 'is-active': editor?.isActive('link') }"
+          class="bb-base-text-editor-btn"
+          @click="setLink"
+          type="button"
+          aria-label="Url"
+          :disabled="disabled || readonly"
+          title="Url"
+        >
+          <LinkIcon />
+        </button>        
+        <button
           v-if="!hide.includes('code')"
           :class="{ 'is-active': editor?.isActive('code') }"
           @click="setInlineStyle('code')"
@@ -149,6 +161,7 @@
         <button
           v-if="!hide.includes('hr')"
           @click="addNewElement('hr')"
+          :class="{ 'is-active': editor?.isActive('hr') }"
           class="bb-base-text-editor-btn"
           type="button"
           aria-label="Rottura tematica / Regola orizzontale"
@@ -160,6 +173,7 @@
         <button
           v-if="!hide.includes('br')"
           @click="addNewElement('br')"
+          :class="{ 'is-active': editor?.isActive('br') }"
           class="bb-base-text-editor-btn"
           type="button"
           aria-label="Vai a capo"
@@ -221,6 +235,7 @@ import {
   TextWrapIcon,
   UndoIcon,
   RedoIcon,
+  LinkIcon,
 } from "../../../icons";
 
 import Highlight from '@tiptap/extension-highlight'
@@ -229,6 +244,8 @@ import StarterKit from '@tiptap/starter-kit'
 import Underline from '@tiptap/extension-underline'
 import Mention from '@tiptap/extension-mention'
 import Bold from '@tiptap/extension-bold'
+import Link from '@tiptap/extension-link'
+
 import ComponentCard from '@/components/common/ComponentCard.vue'
 
 type InlineStyle =
@@ -263,6 +280,7 @@ type Props = {
     | 'clear'
     | 'undo'
     | 'redo'
+    | 'link'
   )[]
   id?: string
   modelValue?: string | null
@@ -312,6 +330,15 @@ const editor = useEditor({
     Underline,
     Highlight,
     Image,
+    Link.configure({
+      openOnClick: false, // opzionale
+      autolink: true,
+      linkOnPaste: true,
+      HTMLAttributes: {
+        target: '_blank',
+        rel: 'noopener noreferrer',
+      },
+    }),    
     Mention.configure({
       HTMLAttributes: {
         class: 'mention'
@@ -451,5 +478,35 @@ const setInlineStyle = (style: InlineStyle) => {
         break
     }
   }
+}
+
+const setLink = () => {
+  const previousUrl = editor.value.getAttributes('link').href
+  const url = window.prompt('URL', previousUrl)
+
+  // cancelled
+  if (url === null) {
+    return
+  }
+
+  // empty
+  if (url === '') {
+    editor.value
+      .chain()
+      .focus()
+      .extendMarkRange('link')
+      .unsetLink()
+      .run()
+
+    return
+  }
+
+  // update link
+  editor.value
+    .chain()
+    .focus()
+    .extendMarkRange('link')
+    .setLink({ href: url })
+    .run()
 }
 </script>

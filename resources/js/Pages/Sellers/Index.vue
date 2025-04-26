@@ -1,0 +1,98 @@
+<template>
+  <AdminLayout>
+    <div class="grid grid-cols-12 gap-4 md:gap-6">
+      <div class="col-span-12">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-xl font-semibold text-gray-800">Venditori</h2>
+        </div>
+
+        <BaseTable 
+          :headers="headers"
+          :paginatedItems="sellers" 
+          @change="changePage" 
+        >
+          <template #name="{ item }">
+            <Link :href="route('sellers.show', { seller: item.id })" class="hover:underline hover:text-blue-700">{{ item.name }}</Link>
+          </template>
+
+          <template #items_count="{ item }">
+            <Badge color="info">{{ item.items_count }}</Badge>
+          </template>
+
+          <template #actions="{ item }">
+            <div class="flex items-center justify-end space-x-2">
+              <EyeIcon 
+                @click="show(item)"
+                class="cursor-pointer hover:text-red-500 text-gray-700"
+              />
+
+              <TrashIcon 
+                @click="toggleConfirmDeleteModal(item)"
+                class="cursor-pointer hover:text-red-500 text-gray-700"
+              />
+            </div>
+          </template>
+        </BaseTable>
+      </div>
+    </div>
+    
+    <ConfirmDeleteDialog 
+      :show="showConfirmDeleteModal"
+      @close="toggleConfirmDeleteModal"
+      :report="reportToDelete"
+    />
+  </AdminLayout>
+</template>
+
+<script setup>
+import { computed, ref } from 'vue';
+import { Link, router, usePage } from '@inertiajs/vue3';
+import { useI18n } from 'vue-i18n'
+import {
+  EyeIcon,
+  TrashIcon
+} from "@/icons";
+
+import AdminLayout from '@/components/layouts/AdminLayout.vue'
+import BaseTable from '@/components/tables/basic-tables/BaseTable.vue';
+import Badge from '@/components/ui/Badge.vue';
+import ConfirmDeleteDialog from '@/Pages/Sellers/ConfirmDeleteDialog.vue';
+
+const sellers = computed(() => usePage().props.sellers)
+
+const { t } = useI18n()
+
+const headers = ref([
+  {
+    label: 'ID',
+    key: 'id'
+  },
+  {
+    label: 'NOME',
+    key: 'name'
+  },
+  {
+    label: 'NAZIONE',
+    key: 'country'
+  }, 
+  {
+    label: 'N. ANNUNCI',
+    key: 'items_count'
+  },
+])
+
+const sellerToDelete = ref({})
+const showConfirmDeleteModal = ref(false)
+const toggleConfirmDeleteModal = (item = {}) => {
+  sellerToDelete.value = item
+  showConfirmDeleteModal.value = !showConfirmDeleteModal.value
+}
+
+const changePage = (page) => {
+  router.visit(page)
+}
+
+const show = (item) => {
+  router.visit(route('sellers.show', { seller: item.id }))
+}
+</script>

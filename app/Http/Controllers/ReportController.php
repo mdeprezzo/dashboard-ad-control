@@ -18,7 +18,7 @@ class ReportController extends Controller
      */
     public function index()
     {
-        $reports = Report::with('seller')->paginate(20)->withQueryString();
+        $reports = Report::paginate(20)->withQueryString();
 
         return Inertia::render('Dashboard', [
             'reports' => $reports
@@ -40,9 +40,11 @@ class ReportController extends Controller
      */
     public function show(Report $report)
     {
+        $reportItems = $report->items()->with('seller')->paginate(20)->withQueryString();
+        
         return Inertia::render('Reports/Show', [
-            'report' => $report->load('seller'),
-            'reminders' => $report->reminders()->with('template')->get()
+            'report' => $report,
+            'reportItems' => $reportItems,
         ]);
     }
 

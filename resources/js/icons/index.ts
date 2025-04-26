@@ -66,6 +66,8 @@ import TextWrapIcon from "./TextWrapIcon.vue"
 import UndoIcon from "./UndoIcon.vue"
 import RedoIcon from "./RedoIcon.vue"
 import PencilIcon from "./PencilIcon.vue"
+import LinkIcon from "./LinkIcon.vue"
+import ShopIcon from "./ShopIcon.vue"
 
 export {
   BellIcon,
@@ -136,4 +138,6 @@ export {
   UndoIcon,
   RedoIcon,
   PencilIcon,
+  LinkIcon,
+  ShopIcon,
 };

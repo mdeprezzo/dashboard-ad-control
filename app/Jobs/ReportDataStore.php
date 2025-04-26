@@ -2,9 +2,10 @@
 
 namespace App\Jobs;
 
+use App\Models\Report;
 use App\Services\ReportService;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
 
 class ReportDataStore implements ShouldQueue
 {
@@ -13,7 +14,7 @@ class ReportDataStore implements ShouldQueue
     /**
      * Create a new job instance.
      */
-    public function __construct(public array $items = [])
+    public function __construct(public Report $report, public array $items = [])
     {}
 
     /**
@@ -21,6 +22,6 @@ class ReportDataStore implements ShouldQueue
      */
     public function handle(): void
     {
-        ReportService::save(items: $this->items);
+        ReportService::saveItems(report: $this->report, items: $this->items);
     }
 }

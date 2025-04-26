@@ -13,8 +13,8 @@
           :paginatedItems="reports" 
           @change="changePage" 
         >
-          <template #item_id="{ item }">
-            <a :href="item.listing_url" target="_blank" class="hover:underline hover:text-blue-700">{{ item.item_id }}</a>
+          <template #code="{ item }">
+            <Link :href="route('reports.show', { report: item.id })" class="hover:underline hover:text-blue-700">{{ item.code }}</Link>
           </template>
 
           <template #status="{ item }">
@@ -22,7 +22,7 @@
           </template>
 
           <template #actions="{ item }">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-end space-x-2">
               <EyeIcon 
                 @click="show(item)"
                 class="cursor-pointer hover:text-red-500 text-gray-700"
@@ -52,7 +52,7 @@
 
 <script setup>
 import { computed, ref } from 'vue';
-import { router, usePage } from '@inertiajs/vue3';
+import { Link, router, usePage } from '@inertiajs/vue3';
 import { useI18n } from 'vue-i18n'
 import {
   EyeIcon,
@@ -74,40 +74,24 @@ const { t } = useI18n()
 const headers = ref([
   {
     label: 'ID',
-    key: 'item_id'
+    key: 'id'
   },
   {
-    label: 'CATEGORIA',
-    key: 'product_detailed_category_model'
-  },
-  {
-    label: 'PIATTAFORMA',
-    key: 'platform'
-  },
-  {
-    label: 'NAZIONE PIATTAFORMA',
-    key: 'platform_country'
-  },
-  {
-    label: 'MERCATO PIATTAFORMA',
-    key: 'platform_market'
-  },  
-  {
-    label: 'TIPOLOGIA PIATTAFORMA',
-    key: 'platform_type'
-  }, 
-  {
-    label: 'ANNO',
-    key: 'fiscal_year'
-  },      
-  {
-    label: 'VENDITORE',
-    key: 'seller.name'
+    label: 'CODICE',
+    key: 'code'
   },
   {
     label: 'STATO',
     key: 'status'
-  },  
+  },
+  {
+    label: 'CASI APERTI',
+    key: 'pending_cases'
+  },    
+  {
+    label: 'CASI CHIUSI',
+    key: 'closed_cases'
+  },   
 ])
 
 const showImportModal = ref(false)
@@ -127,20 +111,13 @@ const changePage = (page) => {
 }
 
 const show = (item) => {
-  router.visit(route('report.show', { report: item }))
-}
-
-const deleteReport = (item) => {
-
+  router.visit(route('reports.show', { report: item }))
 }
 
 const getStatusColor = (item) => {
   switch (item.status) {
-    case 'active':
+    case 'completed':
       return 'success'
-
-    case 'removed':
-      return 'error'
 
     default:
       return 'warning'

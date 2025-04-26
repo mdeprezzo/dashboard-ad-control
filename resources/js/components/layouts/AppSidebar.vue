@@ -216,19 +216,12 @@ import { Link } from '@inertiajs/vue3'
 
 import {
   GridIcon,
-  CalenderIcon,
-  UserCircleIcon,
-  ChatIcon,
   MailIcon,
-  DocsIcon,
-  PieChartIcon,
   ChevronDownIcon,
   HorizontalDots,
-  PageIcon,
-  TableIcon,
   Facebook,
-  PlugInIcon,
   Stripe,
+  ShopIcon,
 } from "../../icons";
 import BoxCubeIcon from "@/icons/BoxCubeIcon.vue";
 import { useSidebar } from "@/composables/useSidebar";
@@ -244,6 +237,11 @@ const menuGroups = [
         name: "Dashboard",
         path: "/",
       },
+      {
+        icon: ShopIcon,
+        name: "Venditori",
+        path: route('sellers.index'),
+      },      
     ],
   },
   {

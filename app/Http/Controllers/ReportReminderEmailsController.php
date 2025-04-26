@@ -14,7 +14,7 @@ class ReportReminderEmailsController extends Controller
      */
     public function store(Request $request, Report $report)
     {
-        ReportService::sendReminder(report: $report);
+        ReportService::handleReminders(report: $report);
 
         return back();
     }
