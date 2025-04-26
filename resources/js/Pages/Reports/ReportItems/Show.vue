@@ -1,8 +1,8 @@
 <template>
   <AdminLayout>
-    <PageBreadcrumb :pageTitle="`Dettaglio report ${report.item_id }`" />
+    <PageBreadcrumb :pageTitle="`Dettaglio report ${reportItem.item_id }`" />
 
-    <template v-if="report.status != 'removed'">
+    <template v-if="reportItem.status != 'removed'">
       <div class="flex justify-end mb-4">
         <Button @click="startProcess" :disabled="form.processing">Invia lettera di richiamo</Button>
       </div>
@@ -13,18 +13,18 @@
         <template #header>
           <div class="flex justify-between items-center">
             <h3 class="text-base font-medium text-gray-800">Dettagli annuncio</h3>
-            <Badge :color="getStatusColor">{{ t(`reports.status.${report.status ?? 'pending'}`) }}</Badge>
+            <Badge :color="getStatusColor">{{ t(`reports.status.${reportItem.status ?? 'pending'}`) }}</Badge>
           </div>
         </template>
         <div class="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-7 2xl:gap-x-32">
           <div>
             <p class="mb-2 text-xs leading-normal text-gray-500">Categoria</p>
-            <p class="text-sm font-medium text-gray-800">{{ report.product_detailed_category_model }}</p>
+            <p class="text-sm font-medium text-gray-800">{{ reportItem.product_detailed_category_model }}</p>
           </div>
 
           <div>
             <p class="mb-2 text-xs leading-normal text-gray-500">Url annuncio</p>
-            <p class="text-sm font-medium text-gray-800"><a :href="report.listing_url" target="_new" class="hover:text-blue-500">{{ report.listing_url }}</a></p>
+            <p class="text-sm font-medium text-gray-800"><a :href="reportItem.listing_url" target="_new" class="hover:text-blue-500">{{ reportItem.listing_url }}</a></p>
           </div>
 
           <div>
@@ -32,23 +32,23 @@
               Anno fiscale
             </p>
             <p class="text-sm font-medium text-gray-800">
-              {{ report.fiscal_year }}
+              {{ reportItem.fiscal_year }}
             </p>
           </div>
 
           <div>
             <p class="mb-2 text-xs leading-normal text-gray-500">Nazione piattaforma</p>
-            <p class="text-sm font-medium text-gray-800">{{ report.platform_country }}</p>
+            <p class="text-sm font-medium text-gray-800">{{ reportItem.platform_country }}</p>
           </div>
 
           <div>
             <p class="mb-2 text-xs leading-normal text-gray-500">Piattaforma</p>
-            <p class="text-sm font-medium text-gray-800">{{ report.platform_online_environment }}</p>
+            <p class="text-sm font-medium text-gray-800">{{ reportItem.platform_online_environment }}</p>
           </div>
 
           <div>
             <p class="mb-2 text-xs leading-normal text-gray-500">Tipologia piattaforma</p>
-            <p class="text-sm font-medium text-gray-800">{{ report.platform_type }}</p>
+            <p class="text-sm font-medium text-gray-800">{{ reportItem.platform_type }}</p>
           </div>          
         </div>
       </ComponentCard>  
@@ -57,12 +57,12 @@
         <h4
           class="mb-2 text-lg font-semibold text-center text-gray-800 xl:text-left"
         >
-          {{ report.seller?.name }}
+          {{ reportItem.seller?.name }}
         </h4>
         <div
           class="flex flex-col items-center gap-1 text-center xl:flex-row xl:gap-3 xl:text-left"
         >
-          <p class="text-sm text-gray-500">{{ report.seller.country }}</p>
+          <p class="text-sm text-gray-500">{{ reportItem.seller.country }}</p>
         </div>
       </ComponentCard>      
       
@@ -123,12 +123,13 @@ import ReminderDetailDialog from '@/Pages/Reports/ReminderDetailDialog.vue'
 const { t } = useI18n()
 
 const report = computed(() => usePage().props.report)
+const reportItem = computed(() => usePage().props.reportItem)
 const reminders = computed(() => usePage().props.reminders)
 
 const form = useForm({})
 
 const getStatusColor = computed(() => {
-  switch (report.value.status) {
+  switch (reportItem.value.status) {
     case 'active':
       return 'success'
 

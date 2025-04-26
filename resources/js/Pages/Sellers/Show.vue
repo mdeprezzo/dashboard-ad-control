@@ -131,6 +131,6 @@ const changePage = (page) => {
 }
 
 const show = (item) => {
-  router.visit(route('reports.show', { seller: item }))
+  router.visit(route('reports.report-items.show', { report: item.report_id, report_item: item.id }))
 }
 </script>

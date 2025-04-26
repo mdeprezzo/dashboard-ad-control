@@ -119,11 +119,12 @@ const toggleConfirmDeleteModal = (item = {}) => {
 }
 
 const changePage = (page) => {
+  console.log('page', page)
   router.visit(page)
 }
 
 const show = (item) => {
-  router.visit(route('reports.show', { report: item }))
+  router.visit(route('reports.report-items.show', { report: item.report_id, report_item: item.id }))
 }
 
 const getStatusColor = (item) => {

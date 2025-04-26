@@ -111,7 +111,6 @@
                 fill="currentColor"
               />
             </svg>
-            <span className="hidden sm:inline">Precedente</span>
           </button>
 
           <span class="block text-sm font-medium text-gray-400 sm:hidden">
@@ -153,7 +152,6 @@
             :disabled="paginatedItems.current_page === paginatedItems.last_page"
             class="flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-3 text-theme-sm font-medium text-gray-700 shadow-theme-xs hover:bg-gray-50 hover:text-gray-800 sm:px-3.5 disabled:pointer-events-none disabled:opacity-30"
           >
-            <span className="hidden sm:inline">Successiva</span>
             <svg
               width="20"
               height="20"

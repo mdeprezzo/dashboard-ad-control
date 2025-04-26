@@ -14,10 +14,13 @@ use App\Http\Controllers\WebhookController;
 use App\Http\Controllers\ReportReminderEmailsController;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use App\Http\Controllers\ReminderEmailTemplatesController;
+use App\Http\Controllers\ReportItemsController;
 use App\Http\Controllers\SellersController;
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/', [ReportController::class, 'index'])->name('dashboard');    
+
+    Route::resource('reports.report-items', ReportItemsController::class)->except(['index', 'create', 'edit']);
 
     Route::prefix('reports')->name('reports.')->group(function () {
         Route::get('{report}', [ReportController::class, 'show'])->name('show');

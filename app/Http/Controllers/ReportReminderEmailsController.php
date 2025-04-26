@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Report;
+use App\Models\ReportItem;
 use Illuminate\Http\Request;
 use App\Models\ReportReminderEmail;
 use App\Services\ReportService;
@@ -12,9 +13,9 @@ class ReportReminderEmailsController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request, Report $report)
+    public function store(ReportItem $reportItem)
     {
-        ReportService::handleReminders(report: $report);
+        ReportService::handleReminders(reportItem: $reportItem);
 
         return back();
     }
