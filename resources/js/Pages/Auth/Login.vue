@@ -163,7 +163,7 @@
             <div class="flex items-center justify-center z-1">
               <div class="flex flex-col items-center max-w-xs">
                 <Link href="/" class="block mb-4">
-                  <img width="{231}" height="{48}" src="/images/logo/under_armour_logo.svg" alt="Logo" />
+                  <img width="{231}" height="{48}" src="/images/logo/under_armour_logo_white.svg" alt="Logo" />
                 </Link>
                 <p class="text-center text-gray-400 dark:text-white/60">
                   American sportswear Dashboard

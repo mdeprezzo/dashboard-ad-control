@@ -2,12 +2,6 @@
   <AdminLayout>
     <PageBreadcrumb :pageTitle="`Dettaglio report ${reportItem.item_id }`" />
 
-    <template v-if="reportItem.status != 'removed'">
-      <div class="flex justify-end mb-4">
-        <Button @click="startProcess" :disabled="form.processing">Invia lettera di richiamo</Button>
-      </div>
-    </template>
-
     <div class="grid grid-cols-1 gap-4 md:gap-6">
       <ComponentCard>
         <template #header>
