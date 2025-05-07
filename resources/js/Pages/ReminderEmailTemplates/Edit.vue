@@ -83,7 +83,7 @@
         <ComponentCard title="Impostazioni">
           <div>
             <label class="mb-1.5 block text-sm font-medium text-gray-700">
-              Prezzo
+              Prezzo base
             </label>
             <div class="relative">
               <span

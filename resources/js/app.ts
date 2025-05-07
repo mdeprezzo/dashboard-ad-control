@@ -7,6 +7,8 @@ import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { createApp, DefineComponent, h } from 'vue';
 import { ZiggyVue } from '../../vendor/tightenco/ziggy';
 
+import store from '@/store'
+
 import ThemeProvider from '@/components/layouts/ThemeProvider.vue'
 import SidebarProvider from '@/components/layouts/SidebarProvider.vue'
 
@@ -29,6 +31,7 @@ loadLocaleMessages(i18n, 'it').then(() => {
                         )
                     )
             })
+            .use(store)
             .use(plugin)
             .use(i18n)
             .use(ZiggyVue)

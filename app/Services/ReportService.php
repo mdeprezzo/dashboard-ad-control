@@ -126,7 +126,7 @@ class ReportService
                 'status' => ReportReminderEmailStatusEnum::PENDING,
                 'body' => $templates->first()->body,
             ]));
-        } else {
+        } elseif ($reminders->count() < config('under-armor.reminder.max_attempt')) {
             $reminder = $reminders->last();
 
             $status = match ($reminder->expired_at->isPast() && $reminder->status === ReportReminderEmailStatusEnum::PENDING) {
@@ -139,14 +139,34 @@ class ReportService
             ]);
 
             if ($status === ReportReminderEmailStatusEnum::EXPIRED) {
-                if ($nextReminderTemplate = $templates->firstWhere('order', $reminder->order + 1)) {
+                $nextReminderTemplate = $templates->firstWhere('order', $reminder->order + 1);
+                if (!$nextReminderTemplate) {
+                    $nextReminderTemplate = $templates->first();
+                }
+
+                if ($nextReminderTemplate) {
                     $reportItem->reminders()->save(new ReportReminderEmail([
                         'reminder_email_template_id' => $nextReminderTemplate->id,
                         'status' => ReportReminderEmailStatusEnum::PENDING,
                         'body' => $nextReminderTemplate->body,
+                        'subject' => trans_choice('messages.reminders.subject', $reportItem->reminders->count())
                     ]));                    
                 }
             }        
         }
+    }
+
+    public static function getData(Report $report)
+    {
+        return [
+            'statuses' => CompliantStatusEnum::cases(),
+            'categories' => $report->items()
+                ->select('product_detailed_category_model')
+                ->groupBy('product_detailed_category_model')
+                ->orderBy('product_detailed_category_model')
+                ->get()
+                ->pluck('product_detailed_category_model'),
+            'years' => $report->items()->select('fiscal_year')->groupBy('fiscal_year')->get()->pluck('fiscal_year'),
+        ];
     }
 }

@@ -12,6 +12,7 @@ class ReportReminderEmail extends Model
     protected $fillable = [
         'reminder_email_template_id',
         'status',
+        'subject',
         'body',
         'expired_at'
     ];

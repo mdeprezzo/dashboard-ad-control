@@ -2,9 +2,16 @@
   "reports": {
     "status": {
       "removed": "Rimosso",
-      "active": "Attivo",
+      "active": "Aperto",
       "pending": "In verifica",
       "payed": "Pagato",
+      "expired": "Scaduto"
+    }
+  },
+
+  "fb_login": {
+    "statuses": {
+      "active": "Attivo",
       "expired": "Scaduto"
     }
   }

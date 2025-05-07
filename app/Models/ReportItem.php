@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Illuminate\Support\Arr;
+use PhpParser\Node\Stmt\Switch_;
 use App\Enums\CompliantStatusEnum;
 use Illuminate\Database\Eloquent\Model;
 
@@ -31,6 +33,28 @@ class ReportItem extends Model
     protected $casts = [
         'status' => CompliantStatusEnum::class,
     ];
+
+    public function scopeFilters($query, array $filters = [])
+    {
+        if ($searchQuery = Arr::get($filters, 'searchQuery', null)) {
+            $query->where('item_id', 'LIKE', "%{$searchQuery}%");
+        }
+
+        foreach ($filters as $filter => $value) {
+            switch ($filter) {
+                case 'platform_type':
+                case 'platform_market':
+                case 'platform_country':
+                case 'platform':
+                case 'status':
+                case 'product_detailed_category_model':
+                case 'fiscal_year':
+                case 'seller_id':
+                    $query->where($filter, $value);
+                    break;
+            }
+        }
+    }
 
     public function seller()
     {

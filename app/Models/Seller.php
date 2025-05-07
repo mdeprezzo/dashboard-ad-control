@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Support\Arr;
 use Illuminate\Database\Eloquent\Model;
 
 class Seller extends Model
@@ -11,6 +12,13 @@ class Seller extends Model
         'url',
         'country',
     ];
+
+    public function scopeFilters($query, array $filters = [])
+    {
+        if ($searchQuery = Arr::get($filters, 'searchQuery', null)) {
+            $query->where('name', 'LIKE', "%{$searchQuery }%");
+        }
+    }
 
     public function items()
     {

@@ -132,6 +132,12 @@
                     class="menu-item-text"
                     >{{ item.name }}</span
                   >
+
+                  <template v-if="item.append">
+                    <span :class="{'text-green-500': facebookSettings.status, 'text-red-500': !facebookSettings.status}">
+                      <component :is="item.append" />
+                    </span>
+                  </template>
                 </Link>
                 <transition
                   @enter="startTransition"
@@ -212,7 +218,7 @@
 
 <script setup>
 import { ref, computed } from "vue";
-import { Link } from '@inertiajs/vue3'
+import { Link, usePage } from '@inertiajs/vue3'
 
 import {
   GridIcon,
@@ -222,11 +228,14 @@ import {
   Facebook,
   Stripe,
   ShopIcon,
+  CircleFillIcon
 } from "../../icons";
 import BoxCubeIcon from "@/icons/BoxCubeIcon.vue";
 import { useSidebar } from "@/composables/useSidebar";
 
 const { isExpanded, isMobileOpen, isHovered, openSubmenu } = useSidebar();
+
+const facebookSettings = computed(() => usePage().props.facebookSettings)
 
 const menuGroups = [
   {
@@ -255,12 +264,13 @@ const menuGroups = [
       {
         icon: Facebook,
         name: "Facebook",
-        path: "/"
+        path: route('settings.facebook.show'),
+        append: CircleFillIcon,
       },
       {
         icon: Stripe,
         name: "Stripe",
-        path: "/"
+        path: route('settings.stripe.show'),
       },
     ],
   },

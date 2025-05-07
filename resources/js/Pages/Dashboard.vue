@@ -3,38 +3,48 @@
     <div class="grid grid-cols-12 gap-4 md:gap-6">
       <div class="col-span-12">
         <div class="flex justify-between items-center mb-4">
-          <h2 class="text-xl font-semibold text-gray-800">Dashboard</h2>
+          <h2 class="text-xl font-semibold text-gray-800">Lista report</h2>
 
           <Button @click="toggleImportModal">Importa report</Button>
         </div>
 
-        <BaseTable 
-          :headers="headers"
-          :paginatedItems="reports" 
-          @change="changePage" 
-        >
-          <template #code="{ item }">
-            <Link :href="route('reports.show', { report: item.id })" class="hover:underline hover:text-blue-700">{{ item.code }}</Link>
-          </template>
+        <ComponentCard>
+          <BaseTable 
+            :headers="headers"
+            :paginatedItems="reports" 
+            @change="changePage" 
+          >
+            <template #code="{ item }">
+              <Link :href="route('reports.show', { report: item.id })" class="hover:underline hover:text-blue-700">{{ item.code }}</Link>
+            </template>
 
-          <template #status="{ item }">
-            <Badge :color="getStatusColor(item)">{{ t(`reports.status.${item.status ?? 'pending'}`) }}</Badge>
-          </template>
+            <template #status="{ item }">
+              <Badge :color="getStatusColor(item)">{{ t(`reports.status.${item.status ?? 'pending'}`) }}</Badge>
+            </template>
 
-          <template #actions="{ item }">
-            <div class="flex items-center justify-end space-x-2">
-              <EyeIcon 
-                @click="show(item)"
-                class="cursor-pointer hover:text-red-500 text-gray-700"
-              />
+            <template #pending_count="{ item }">
+              <Badge color="success">{{ item.pending_count }}</Badge>
+            </template>            
 
-              <TrashIcon 
-                @click="toggleConfirmDeleteModal(item)"
-                class="cursor-pointer hover:text-red-500 text-gray-700"
-              />
-            </div>
-          </template>
-        </BaseTable>
+            <template #closed_count="{ item }">
+              <Badge color="error">{{ item.closed_count }}</Badge>
+            </template>
+
+            <template #actions="{ item }">
+              <div class="flex items-center justify-end space-x-2">
+                <EyeIcon 
+                  @click="show(item)"
+                  class="cursor-pointer hover:text-red-500 text-gray-700"
+                />
+
+                <TrashIcon 
+                  @click="toggleConfirmDeleteModal(item)"
+                  class="cursor-pointer hover:text-red-500 text-gray-700"
+                />
+              </div>
+            </template>
+          </BaseTable>
+        </ComponentCard>
       </div>
     </div>
     
@@ -59,7 +69,7 @@ import {
   TrashIcon
 } from "@/icons";
 
-
+import ComponentCard from '@/components/common/ComponentCard.vue';
 import AdminLayout from '@/components/layouts/AdminLayout.vue'
 import BaseTable from '@/components/tables/basic-tables/BaseTable.vue';
 import Button from '@/components/ui/Button.vue';
@@ -86,11 +96,11 @@ const headers = ref([
   },
   {
     label: 'CASI APERTI',
-    key: 'pending_cases'
+    key: 'pending_count'
   },    
   {
     label: 'CASI CHIUSI',
-    key: 'closed_cases'
+    key: 'closed_count'
   },   
 ])
 

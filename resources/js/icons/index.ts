@@ -68,6 +68,8 @@ import RedoIcon from "./RedoIcon.vue"
 import PencilIcon from "./PencilIcon.vue"
 import LinkIcon from "./LinkIcon.vue"
 import ShopIcon from "./ShopIcon.vue"
+import FilterIcon from "./FilterIcon.vue"
+import CircleFillIcon from "./CircleFillIcon.vue"
 
 export {
   BellIcon,
@@ -140,4 +142,6 @@ export {
   PencilIcon,
   LinkIcon,
   ShopIcon,
+  FilterIcon,
+  CircleFillIcon,
 };

@@ -1,1 +1,11 @@
-{}
+{
+  "reports": {
+    "status": {
+      "removed": "Removed",
+      "active": "Open",
+      "pending": "Pending",
+      "payed": "Payed",
+      "expired": "Expired"
+    }
+  }
+}

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Seller;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -39,5 +40,12 @@ class SellersController extends Controller
         $seller->delete();
 
         return back();
+    }
+
+    public function selectItems(Request $request): JsonResponse
+    {
+        $sellers = Seller::filters($request->all())->paginate(20);
+
+        return response()->json($sellers);
     }
 }

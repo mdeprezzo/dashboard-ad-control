@@ -7,7 +7,8 @@ return [
      * put them (manually) here.
      */
     'settings' => [
-
+       \App\Settings\FacebookSettings::class,
+       \App\Settings\StripeSettings::class,
     ],
 
     /*

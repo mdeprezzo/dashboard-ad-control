@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\ReportItem;
+use App\Enums\CompliantStatusEnum;
 use App\Enums\ReportImportStatusesEnum;
 use Illuminate\Database\Eloquent\Model;
 use App\Enums\ReportReminderEmailStatusEnum;
@@ -15,11 +16,28 @@ class Report extends Model
     ];
 
     protected $casts = [
-        'status' => ReportImportStatusesEnum::class,
+        'status' => CompliantStatusEnum::class,
     ];
  
     public function items()
     {
         return $this->hasMany(ReportItem::class);
+    }
+
+    public function pending()
+    {
+        return $this->items()->whereIn('status', [
+            CompliantStatusEnum::PENDING,
+            CompliantStatusEnum::EXPIRED,
+            CompliantStatusEnum::ACTIVE,
+        ]);
+    }    
+
+    public function closed()
+    {
+        return $this->items()->whereIn('status', [
+            CompliantStatusEnum::REMOVED,
+            CompliantStatusEnum::PAYED,
+        ]);
     }
 }

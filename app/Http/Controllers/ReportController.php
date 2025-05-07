@@ -8,8 +8,10 @@ use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Jobs\ReportDataImport;
 use App\Services\ReportService;
+use App\Enums\CompliantStatusEnum;
 use Spatie\SimpleExcel\SimpleExcelReader;
 use App\Http\Requests\Report\ImportRequest;
+use Illuminate\Http\JsonResponse;
 
 class ReportController extends Controller
 {
@@ -18,7 +20,7 @@ class ReportController extends Controller
      */
     public function index()
     {
-        $reports = Report::paginate(20)->withQueryString();
+        $reports = Report::withCount(['pending', 'closed'])->paginate(20)->withQueryString();
 
         return Inertia::render('Dashboard', [
             'reports' => $reports
@@ -38,13 +40,13 @@ class ReportController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Report $report)
+    public function show(Request $request, Report $report)
     {
-        $reportItems = $report->items()->with('seller')->paginate(20)->withQueryString();
-        
+        $reportItems = $report->items()->filters($request->all())->with('seller')->paginate(20)->withQueryString();
+
         return Inertia::render('Reports/Show', [
             'report' => $report,
-            'reportItems' => $reportItems,
+            'reportItems' => $reportItems,            
         ]);
     }
 
@@ -56,5 +58,10 @@ class ReportController extends Controller
         $report->delete();
 
         return back();
+    }
+
+    public function getData(Report $report): JsonResponse
+    {
+        return response()->json(ReportService::getData(report: $report));
     }
 }

@@ -6,40 +6,42 @@
           <h2 class="text-xl font-semibold text-gray-800">Venditori</h2>
         </div>
 
-        <BaseTable 
-          :headers="headers"
-          :paginatedItems="sellers" 
-          @change="changePage" 
-        >
-          <template #name="{ item }">
-            <Link :href="route('sellers.show', { seller: item.id })" class="hover:underline hover:text-blue-700">{{ item.name }}</Link>
-          </template>
+        <ComponentCard>
+          <BaseTable 
+            :headers="headers"
+            :paginatedItems="sellers" 
+            @change="changePage" 
+          >
+            <template #name="{ item }">
+              <Link :href="route('sellers.show', { seller: item.id })" class="hover:underline hover:text-blue-700">{{ item.name }}</Link>
+            </template>
 
-          <template #items_count="{ item }">
-            <Badge color="info">{{ item.items_count }}</Badge>
-          </template>
+            <template #items_count="{ item }">
+              <Badge color="info">{{ item.items_count }}</Badge>
+            </template>
 
-          <template #actions="{ item }">
-            <div class="flex items-center justify-end space-x-2">
-              <EyeIcon 
-                @click="show(item)"
-                class="cursor-pointer hover:text-red-500 text-gray-700"
-              />
+            <template #actions="{ item }">
+              <div class="flex items-center justify-end space-x-2">
+                <EyeIcon 
+                  @click="show(item)"
+                  class="cursor-pointer hover:text-red-500 text-gray-700"
+                />
 
-              <TrashIcon 
-                @click="toggleConfirmDeleteModal(item)"
-                class="cursor-pointer hover:text-red-500 text-gray-700"
-              />
-            </div>
-          </template>
-        </BaseTable>
+                <TrashIcon 
+                  @click="toggleConfirmDeleteModal(item)"
+                  class="cursor-pointer hover:text-red-500 text-gray-700"
+                />
+              </div>
+            </template>
+          </BaseTable>
+        </ComponentCard>
       </div>
     </div>
     
     <ConfirmDeleteDialog 
       :show="showConfirmDeleteModal"
       @close="toggleConfirmDeleteModal"
-      :report="reportToDelete"
+      :seller="sellerToDelete"
     />
   </AdminLayout>
 </template>
@@ -57,6 +59,7 @@ import AdminLayout from '@/components/layouts/AdminLayout.vue'
 import BaseTable from '@/components/tables/basic-tables/BaseTable.vue';
 import Badge from '@/components/ui/Badge.vue';
 import ConfirmDeleteDialog from '@/Pages/Sellers/ConfirmDeleteDialog.vue';
+import ComponentCard from '@/components/common/ComponentCard.vue'
 
 const sellers = computed(() => usePage().props.sellers)
 
