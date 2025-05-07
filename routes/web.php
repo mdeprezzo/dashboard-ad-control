@@ -19,6 +19,11 @@ use App\Http\Controllers\StripeSettingsController;
 use App\Http\Controllers\ReportReminderEmailsController;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use App\Http\Controllers\ReminderEmailTemplatesController;
+use Inertia\Inertia;
+
+Route::get('payment', function () {
+    return Inertia::render('Payment/Show');
+});
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/', [ReportController::class, 'index'])->name('dashboard');    
