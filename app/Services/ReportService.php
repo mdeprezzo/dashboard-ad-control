@@ -132,7 +132,6 @@ class ReportService
                 'reminder_email_template_id' => $templates->first()->id,
                 'status' => ReportReminderEmailStatusEnum::PENDING,
                 'body' => $templates->first()->body,
-                'subject' => trans_choice('messages.reminders.subject', 1)
             ]));
 
             //event(new ContactSeller(reportItem: $reportItem, reportReminderEmail: $reminder));
@@ -163,7 +162,7 @@ class ReportService
                         'reminder_email_template_id' => $nextReminderTemplate->id,
                         'status' => ReportReminderEmailStatusEnum::PENDING,
                         'body' => $nextReminderTemplate->body,
-                        'subject' => trans_choice('messages.reminders.subject', $reportItem->reminders->count())
+                        'subject' => trans_choice('messages.reminders.subject', $reportItem->reminders->count() - 1)
                     ]));
 
                     //event(new ContactSeller(reportItem: $reportItem, reportReminderEmail: $reminder));
@@ -225,7 +224,7 @@ class ReportService
 
         return str_replace(
             ['{{subject}}', '{{seller_name}}', '{{url}}'],
-            [$reportReminderEmail->subject, $reportItem->seller->name, '<a href="'.$url.'">'.$url.'</a>'],
+            [$reportReminderEmail->subject ?? '', $reportItem->seller->name, '<a href="'.$url.'">'.$url.'</a>'],
             $reportReminderEmail->body
         );        
     }    
