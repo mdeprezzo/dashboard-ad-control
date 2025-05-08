@@ -76,15 +76,6 @@
           <template #created_at="{ item }">
             {{ dayjs(item.created_at).format('DD/MM/YYYY HH:mm:ss') }}
           </template>          
-
-          <template #actions="{ item }">
-            <div class="flex items-center justify-between">
-              <EyeIcon 
-                @click="toggleReminderModal(item)"
-                class="cursor-pointer hover:text-blue-500 text-gray-700"
-              />
-            </div>
-          </template>
         </BaseTable>
       </ComponentCard>
     </div>
@@ -155,7 +146,7 @@ const headers = ref([
   },
   {
     label: 'Titolo',
-    key: 'template.title'
+    key: 'subject'
   },  
   {
     label: 'STATO',

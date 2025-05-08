@@ -8,6 +8,7 @@ use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use App\Enums\ReportReminderEmailStatusEnum;
 use App\Services\ReportService;
+use Illuminate\Database\Eloquent\Collection;
 
 class ReportReminderHandler implements ShouldQueue
 {
@@ -16,7 +17,7 @@ class ReportReminderHandler implements ShouldQueue
     /**
      * Create a new job instance.
      */
-    public function __construct(public array $reportItems = [])
+    public function __construct(public Collection $reportItems)
     {}
 
     /**

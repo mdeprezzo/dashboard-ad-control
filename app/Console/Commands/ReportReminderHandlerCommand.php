@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Models\ReportItem;
 use Illuminate\Console\Command;
+use App\Enums\CompliantStatusEnum;
 use App\Jobs\ReportReminderHandler;
 use App\Enums\ReportReminderEmailStatusEnum;
 
@@ -28,7 +29,7 @@ class ReportReminderHandlerCommand extends Command
      */
     public function handle()
     {
-        ReportItem::whereHas('reminders', fn ($q) => $q->where('status', ReportReminderEmailStatusEnum::PENDING->value))
+        ReportItem::where('status', CompliantStatusEnum::ACTIVE->value)
             ->with('reminders', fn ($q) => $q->where('status', ReportReminderEmailStatusEnum::PENDING->value))
             ->chunk(10, fn ($reports) => ReportReminderHandler::dispatch($reports));
     }

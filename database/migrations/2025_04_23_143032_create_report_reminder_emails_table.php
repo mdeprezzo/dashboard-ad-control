@@ -2,6 +2,7 @@
 
 use App\Models\Report;
 use App\Models\ReminderEmailTemplate;
+use App\Models\ReportItem;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
@@ -15,7 +16,7 @@ return new class extends Migration
     {
         Schema::create('report_reminder_emails', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(Report::class)->constrained()->onDelete('cascade');
+            $table->foreignIdFor(ReportItem::class)->constrained()->onDelete('cascade');
             $table->foreignIdFor(ReminderEmailTemplate::class)->constrained()->onDelete('cascade');
             $table->string('status');
             $table->longText('body');

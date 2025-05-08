@@ -1,16 +1,13 @@
 <?php
 
-use App\Models\Report;
-use Laravel\Dusk\Dusk;
-use Laravel\Dusk\Browser;
+use Inertia\Inertia;
+use App\Models\ReportItem;
 use App\Services\ReportService;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
-use Symfony\Component\Process\Process;
 use Illuminate\Support\Facades\Storage;
-use Spatie\SimpleExcel\SimpleExcelReader;
 use App\Http\Controllers\ReportController;
-use App\Http\Controllers\StripeController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\SellersController;
 use App\Http\Controllers\WebhookController;
 use App\Http\Controllers\FacebookController;
@@ -19,11 +16,15 @@ use App\Http\Controllers\StripeSettingsController;
 use App\Http\Controllers\ReportReminderEmailsController;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use App\Http\Controllers\ReminderEmailTemplatesController;
-use Inertia\Inertia;
 
-Route::get('payment', function () {
-    return Inertia::render('Payment/Show');
+Route::get('test', function () {
+    $reportItem = ReportItem::whereHas('reminders')->first();
+    $reportReminderEmail = $reportItem->reminders->last();
+
+    return ReportService::renderMessage(reportItem: $reportItem, reportReminderEmail: $reportReminderEmail);
 });
+
+Route::get('payment', PaymentController::class)->name('payment');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/', [ReportController::class, 'index'])->name('dashboard');    

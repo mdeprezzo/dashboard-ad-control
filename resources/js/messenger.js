@@ -1,6 +1,7 @@
 import { chromium } from 'playwright';
 
 const url = process.argv[2];
+const message = process.argv[3];
 
 (async () => {
   // STEP 1: Usa la sessione salvata
@@ -22,7 +23,7 @@ const url = process.argv[2];
 
   // STEP 4: Scrivi e invia il messaggio
   await page.waitForSelector('textarea');
-  await page.fill('textarea', '¿Sigue estando disponible este artículo?');
+  await page.fill('textarea', message);
 
   await page.click('text="Invia messaggio"');
 

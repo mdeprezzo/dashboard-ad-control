@@ -1,7 +1,7 @@
 <template>
   <div
     :class="[
-      'rounded-2xl border border-gray-200 bg-white',
+      'rounded-2xl border border-gray-200 bg-white print:rounded-none print:border-none',
       className,
     ]"
   >
@@ -21,7 +21,7 @@
     </template>
 
     <!-- Card Body -->
-    <div class="p-4 border-t border-gray-100 sm:p-6">
+    <div class="p-4 border-t border-gray-100 sm:p-6 print:p-0 print:border-none">
       <div class="space-y-5">
         <slot></slot>
       </div>

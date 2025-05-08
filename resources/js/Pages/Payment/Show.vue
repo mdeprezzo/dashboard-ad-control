@@ -1,87 +1,87 @@
 <template>
   <div
-    class="relative flex flex-col items-center justify-center w-full min-h-screen p-6 overflow-hidden z-1"
+    class="relative flex flex-col items-center justify-center w-full min-h-screen p-6 overflow-hidden z-1 print:p-0 print:text-sm"
   >
     <div>
-      <div class="mx-auto w-full md:max-w-6xl">
+      <div class="mx-auto w-full md:max-w-6xl print:max-w-max">
         <ComponentCard>
-          <img src="images/logo/kalliope_logo.png" width="320" />
+          <div class="mb-8">
+            <img src="images/logo/kalliope_logo.png" class="md:max-w-80 print:max-w-32"/>
 
-          <div class="grid grid-cols-1 gap-6 pb-6 mt-6">
-            <div class="grid grid-cols-2 gap-4">
-              <p>Case Number: [to be completed]</p>
-              <p>[Name or Alias]</p>
+            <div class="grid grid-cols-1 gap-6 pb-6 mt-6">
+              <div class="grid grid-cols-2 gap-4">
+                <p>Case Number: [to be completed]</p>
+                <p>[Name or Alias]</p>
+              </div>
+              
+              <p>By email/ social media contact: [to be completed]</p>
+
+              <p class="text-end">Paris, [XX/XX/XX]</p>
+
+              <p class="font-bold">UNDER ARMOUR’s trademark Infringement on internet
+              Official cease and desist letter including a settlement agreement option</p>
+            </div>
+
+            <hr class="border-black">
+
+            <div class="grid grid-cols-1 gap-6 pt-6">
+              <p>Dear Madam or Sir,</p>
+
+              <p>
+                We are contacting you as the legal counsel of Under Armour (hereinafter referred to as <span class="font-bold">“Under Armour”</span> or our <span class="font-bold">“Client”</span>), which manufactures and distributes innovative clothing and articles under the hereabove Trademarks. Under Armour is well-known worldwide in the sportwear field. 
+              </p>
+
+              <p>Our Client’s famous logo design and brand “UNDER ARMOUR” are protected in the world via numerous registrations, including the following trademarks (hereinafter the “Trademarks”):</p>
+              <ul class="list-disc list-inside">
+                <li>European Union trademarks registered in 2002 No.002853927 and No. 002852721</li>
+                <li>International trademarks registered in 2009 No. 1007431 and No. 996450 designating China</li>
+                <li>International trademark registered in 2009 No. 3712052 designating the USA.</li>
+              </ul>
+
+              <p>However, Under Armour discovered that you are offering and/or were offering for sale products reproducing its Trademarks (hereinafter, the “Litigious Products”). Indeed, a notice-and-take-down has already been sent to the web platform where you were operating activities infringing Under Armour’s intellectual property rights and, as a response, the litigious content was deleted.</p>
+
+              <p>Yet, our Client has never authorized you to use its Trademarks.</p>
+
+              <p class="font-bold">We remind you that trademark infringement can be civil and criminal offences.</p>
+
+              <p>At this stage, our Client would be ready to accept an amicable solution to this matter and, consequently, not to consider initiating any legal actions against you regarding your past activities in connection with the Litigious Products, if you agree with the following undertakings.</p>
+
+              <p>Through this Settlement Agreement, you agree to comply with all the following within <span class="underline font-bold">8 days</span> from the date of this letter:</p> 
+
+              <ol class="list-decimal list-inside">
+                <li>Cease all use, exploitation, commercialization, promotion and exhibition of the Litigious Products in any way;</li>
+                <li>Undertake to send us any reliable information you have regarding the origin of the Litigious Products (such as copy of orders, invoices, etc) via the downloading platform [Link to dowload portal];</li>
+                <li>Destroy all remaining stocks of Litigious Products you would still have;</li>
+                <li>Undertake to never infringe again, in the future, in any way, Under Armour’s intellectual property rights.</li>
+                <li>Pay financial compensation to Under Armour of [to be completed] EUROS via the payment platform [Link to payment portal].</li>
+              </ol>
+
+              <p class="font-bold">By proceeding with the payment of the financial compensation, it shall be deemed also as signature and acceptance of all terms and conditions of this Settlement Agreement.</p>
+
+              <p>However, should you fail to positively answer within the time limit, please be advised that our Client is seriously considering initiating any legal action against you in connection with the infringement of its Trademarks.</p>
+
+              <p>You are thus to regard this letter as a <span class="font-bold underline">formal notice</span> pursuant to which our Client shall benefit from any applicable statute of limitations and generally any consequences granted by law.</p>
+
+              <p>Sincerely,</p>
             </div>
             
-            <p>By email/ social media contact: [to be completed]</p>
+            <div class="flex justify-end mt-6">
+              <div class="text-center">
 
-            <p class="text-end">Paris, [XX/XX/XX]</p>
+                <img src="images/signature.gif" width="151" height="28" />
 
-            <p class="font-bold">UNDER ARMOUR’s trademark Infringement on internet
-            Official cease and desist letter including a settlement agreement option</p>
-          </div>
+                <p>Jérôme BUSCAIL</p>
 
-          <hr class="border-black">
-
-          <div class="grid grid-cols-1 gap-6 pt-6">
-            <p>Dear Madam or Sir,</p>
-
-            <p>
-              We are contacting you as the legal counsel of Under Armour (hereinafter referred to as <span class="font-bold">“Under Armour”</span> or our <span class="font-bold">“Client”</span>), which manufactures and distributes innovative clothing and articles under the hereabove Trademarks. Under Armour is well-known worldwide in the sportwear field. 
-            </p>
-
-            <p>Our Client’s famous logo design and brand “UNDER ARMOUR” are protected in the world via numerous registrations, including the following trademarks (hereinafter the “Trademarks”):</p>
-            <ul class="list-disc list-inside">
-              <li>European Union trademarks registered in 2002 No.002853927 and No. 002852721</li>
-              <li>International trademarks registered in 2009 No. 1007431 and No. 996450 designating China</li>
-              <li>International trademark registered in 2009 No. 3712052 designating the USA.</li>
-            </ul>
-
-            <p>However, Under Armour discovered that you are offering and/or were offering for sale products reproducing its Trademarks (hereinafter, the “Litigious Products”). Indeed, a notice-and-take-down has already been sent to the web platform where you were operating activities infringing Under Armour’s intellectual property rights and, as a response, the litigious content was deleted.</p>
-
-            <p>Yet, our Client has never authorized you to use its Trademarks.</p>
-
-            <p class="font-bold">We remind you that trademark infringement can be civil and criminal offences.</p>
-
-            <p>At this stage, our Client would be ready to accept an amicable solution to this matter and, consequently, not to consider initiating any legal actions against you regarding your past activities in connection with the Litigious Products, if you agree with the following undertakings.</p>
-
-            <p>Through this Settlement Agreement, you agree to comply with all the following within <span class="underline font-bold">8 days</span> from the date of this letter:</p> 
-
-            <ol class="list-decimal list-inside">
-              <li>Cease all use, exploitation, commercialization, promotion and exhibition of the Litigious Products in any way;</li>
-              <li>Undertake to send us any reliable information you have regarding the origin of the Litigious Products (such as copy of orders, invoices, etc) via the downloading platform [Link to dowload portal];</li>
-              <li>Destroy all remaining stocks of Litigious Products you would still have;</li>
-              <li>Undertake to never infringe again, in the future, in any way, Under Armour’s intellectual property rights.</li>
-              <li>Pay financial compensation to Under Armour of [to be completed] EUROS via the payment platform [Link to payment portal].</li>
-            </ol>
-
-            <p class="font-bold">By proceeding with the payment of the financial compensation, it shall be deemed also as signature and acceptance of all terms and conditions of this Settlement Agreement.</p>
-
-            <p>However, should you fail to positively answer within the time limit, please be advised that our Client is seriously considering initiating any legal action against you in connection with the infringement of its Trademarks.</p>
-
-            <p>You are thus to regard this letter as a <span class="font-bold underline">formal notice</span> pursuant to which our Client shall benefit from any applicable statute of limitations and generally any consequences granted by law.</p>
-
-            <p>Sincerely,</p>
-          </div>
-          
-          <div class="flex justify-end mt-6">
-            <div class="text-center">
-
-              <img src="images/signature.gif" width="151" height="28" />
-
-              <p>Jérôme BUSCAIL</p>
-
-              <p class="text-sm italic">
-                Attorney at Law<br>
-                <a href="mailto:jbuscail@kalliope-law.com" class="text-blue-500 underline hover:text-blue-800">jbuscail@kalliope-law.com</a>
-              </p>
+                <p class="text-sm italic">
+                  Attorney at Law<br>
+                  <a href="mailto:jbuscail@kalliope-law.com" class="text-blue-500 underline hover:text-blue-800">jbuscail@kalliope-law.com</a>
+                </p>
+              </div>
             </div>
           </div>
 
-          <hr />
-
-          <div class="flex justify-center">
-            <img src="images/footer.png" class="max-w-3xl"/>
+          <div class="flex justify-center border-t border-gray-200 pt-6">
+            <img src="images/footer.png" class="md:max-w-3xl print:max-w-80" />
           </div>           
         </ComponentCard>
       </div>     
