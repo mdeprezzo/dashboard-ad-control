@@ -32,5 +32,17 @@ class ReportReminderHandlerCommand extends Command
         ReportItem::where('status', CompliantStatusEnum::ACTIVE->value)
             ->with('reminders', fn ($q) => $q->where('status', ReportReminderEmailStatusEnum::PENDING->value))
             ->chunk(10, fn ($reports) => ReportReminderHandler::dispatch($reports));
+
+        ReportItem::whereHas('reminders', fn ($q) => $q->whereIn('status', [
+            CompliantStatusEnum::PENDING,
+            CompliantStatusEnum::EXPIRED,
+            CompliantStatusEnum::ACTIVE,
+        ]))
+        ->with('reminders', fn ($q) => $q->whereIn('status', [
+            CompliantStatusEnum::PENDING,
+            CompliantStatusEnum::EXPIRED,
+            CompliantStatusEnum::ACTIVE,
+        ]))
+        ->chunk(10, fn ($reports) => ReportReminderHandler::dispatch($reports));            
     }
 }

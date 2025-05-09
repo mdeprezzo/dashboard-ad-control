@@ -19,7 +19,7 @@ class PaymentController extends Controller
         
         return Inertia::render('Payment/Show', [
             'reportItem' => $reportReminderEmail->reportItem,
-            'reportReminderEmail' => $reportReminderEmail
+            'reportReminderEmail' => $reportReminderEmail->load('template'),
         ]);
     }
 }

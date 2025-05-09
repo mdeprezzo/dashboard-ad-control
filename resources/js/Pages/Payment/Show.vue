@@ -90,5 +90,11 @@
 </template>
 
 <script setup>
+import { computed } from 'vue';
+import { usePage } from '@inertiajs/vue3';
+
 import ComponentCard from '@/components/common/ComponentCard.vue'
+
+const reportItem = computed(() => usePage().props.reportItem)
+const reportReminderEmail = computed(() => usePage().props.reportReminderEmail)
 </script>
