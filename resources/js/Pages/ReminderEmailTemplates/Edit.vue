@@ -131,13 +131,13 @@ type ReminderEmailTemplate = {
 }
 
 const reminderEmailTemplate = computed<ReminderEmailTemplate>(() => usePage().props.reminderEmailTemplate as ReminderEmailTemplate)
-const pageTitle = computed(() => reminderEmailTemplate.value.id ? 'Modifica template' : 'Nuovo template')
+const pageTitle = computed(() => reminderEmailTemplate.value?.id ? 'Modifica template' : 'Nuovo template')
 const form = useForm(reminderEmailTemplate.value)
 
 const breadcrumbItems = [
   { label: 'Dashboard', href: '/' }, 
   { label: 'Lista template', href: route('reminder-email-templates.index') }, 
-  reminderEmailTemplate.value.id ? { label: 'Modifica template' } : { label: 'Nuovo template' }
+  reminderEmailTemplate.value?.id ? { label: 'Modifica template' } : { label: 'Nuovo template' }
 ]
 
 const save = () => {
