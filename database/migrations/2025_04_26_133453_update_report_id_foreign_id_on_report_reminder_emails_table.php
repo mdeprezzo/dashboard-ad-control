@@ -13,9 +13,11 @@ return new class extends Migration
      */
     public function up(): void
     {
+        /*
         Schema::table('report_reminder_emails', function (Blueprint $table) {
             $table->dropForeign(['report_id']);
         });
+        */
 
         Schema::table('report_reminder_emails', function (Blueprint $table) {
             $table->foreignIdFor(ReportItem::class)->after('id')->constrained()->onDelete('cascade');
@@ -31,8 +33,10 @@ return new class extends Migration
             $table->dropForeign(['report_item_id']);
         });
 
+        /*
         Schema::table('report_reminder_emails', function (Blueprint $table) {
             $table->foreignIdFor(Report::class)->after('id')->constrained()->onDelete('cascade');
-        }); 
+        });
+        */ 
     }
 };
