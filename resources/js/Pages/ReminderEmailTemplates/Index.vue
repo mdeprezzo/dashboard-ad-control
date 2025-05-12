@@ -73,7 +73,38 @@ import AdminLayout from '@/components/layouts/AdminLayout.vue'
 import PageBreadcrumb from '@/components/common/PageBreadcrumb.vue'
 import ConfirmDeleteDialog from '@/Pages/ReminderEmailTemplates/ConfirmDeleteDialog.vue';
 
-const reminderEmailTemplates = computed(() => usePage().props.reminderEmailTemplates)
+type ReminderEmailTemplate = {
+  id?: number,
+  title: string,
+  subject: string,
+  body: string,
+  price: number,
+  order?: number
+}
+
+type PaginateLink = {
+  active: boolean,
+  label: string,
+  url: string|null  
+}
+
+type ReminderEmailTemplates = {
+  current_page: Number,
+  data: ReminderEmailTemplate[],
+  first_page_url: string
+  from: Number,
+  last_page: Number,
+  last_page_url: string,
+  links: PaginateLink[],
+  next_page_url: string|null
+  path: string,
+  per_page: Number,
+  prev_page_url: string|null,
+  to: Number,
+  total: Number,
+}
+
+const reminderEmailTemplates = computed<ReminderEmailTemplates>(() => usePage().props.reminderEmailTemplates as ReminderEmailTemplates)
 
 const form = useForm({
   orders: reminderEmailTemplates.value?.data,
@@ -93,7 +124,7 @@ const updateOrder = (payload: any) => {
   )
 }
 
-const editTemplate = (item) => {
+const editTemplate = (item: ReminderEmailTemplate) => {
   router.visit(route('reminder-email-templates.edit', { reminder_email_template: item.id }))
 }
 

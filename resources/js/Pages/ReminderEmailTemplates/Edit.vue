@@ -130,7 +130,7 @@ type ReminderEmailTemplate = {
   order?: number
 }
 
-const reminderEmailTemplate = computed<ReminderEmailTemplate>(() => usePage().props.reminderEmailTemplate.data)
+const reminderEmailTemplate = computed<ReminderEmailTemplate>(() => usePage().props.reminderEmailTemplate as ReminderEmailTemplate)
 const pageTitle = computed(() => reminderEmailTemplate.value.id ? 'Modifica template' : 'Nuovo template')
 const form = useForm(reminderEmailTemplate.value)
 

@@ -480,7 +480,9 @@ const setInlineStyle = (style: InlineStyle) => {
   }
 }
 
-const setLink = () => {
+const setLink = async () => {
+  if (!editor.value) return;
+  
   const previousUrl = editor.value.getAttributes('link').href
   const url = window.prompt('URL', previousUrl)
 

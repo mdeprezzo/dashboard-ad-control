@@ -30,7 +30,7 @@ class ReminderEmailTemplatesController extends Controller
     public function create()
     {
         return Inertia::render('ReminderEmailTemplates/Edit', [
-            'reminderEmailTemplate' => new ReminderEmailTemplateResource(new ReminderEmailTemplate)
+            'reminderEmailTemplate' => (new ReminderEmailTemplateResource(new ReminderEmailTemplate))->withoutWrapping()
         ]);
     }
 
