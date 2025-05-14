@@ -37,13 +37,10 @@ return [
 
     'facebook' => [
         'verify_token' => env('FACEBOOK_VERIFY_TOKEN', 'under_armor_token'),
-
         'login_stored_filepath' => env('FB_STORED_LOGIN_FILEPATH'),
         'login_filepath' => env('FB_LOGIN_FILEPATH'),
         'check_login_filepath' => env('FB_CHECK_LOGIN_FILEPATH'),
-
         'check_marketplace_ad_filepath' => env('FB_CHECK_MARKETPLACE_AD_FILEPATH'),
-
         'messenger_filepath' => env('FB_MESSENGER_FILEPATH'),
     ] 
 

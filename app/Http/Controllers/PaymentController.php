@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ReportItem;
 use App\Models\ReportReminderEmail;
 use Inertia\Inertia;
 use Illuminate\Http\Request;
@@ -13,13 +14,17 @@ class PaymentController extends Controller
      * Handle the incoming request.
      */
     public function __invoke(Request $request)
-    {
-        $hashId = Crypt::decryptString($request->get('hash'));
-        $reportReminderEmail = ReportReminderEmail::find($hashId);
+    {   
+        $reportReminderEmail = null;
+
+        if ($hashId = $request->get('hash')) {
+            $hashId = Crypt::decryptString($request->get('hash'));
+            $reportReminderEmail = ReportReminderEmail::find($hashId);
+        }
         
         return Inertia::render('Payment/Show', [
-            'reportItem' => $reportReminderEmail->reportItem,
-            'reportReminderEmail' => $reportReminderEmail->load('template'),
+            'reportItem' => $reportReminderEmail?->reportItem ?? new ReportItem,
+            'reportReminderEmail' => $reportReminderEmail?->load('template') ?? new ReportReminderEmail,
         ]);
     }
 }
