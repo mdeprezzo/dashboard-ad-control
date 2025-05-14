@@ -92,7 +92,6 @@ import Breadcrumb from '@/components/ui/Breadcrumb.vue';
 type ReminderEmailTemplate = {
   id?: number,
   title: string,
-  subject: string,
   body: string,
   price: number,
   order?: number

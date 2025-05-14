@@ -76,7 +76,6 @@ import ConfirmDeleteDialog from '@/Pages/ReminderEmailTemplates/ConfirmDeleteDia
 type ReminderEmailTemplate = {
   id?: number,
   title: string,
-  subject: string,
   body: string,
   price: number,
   order?: number
