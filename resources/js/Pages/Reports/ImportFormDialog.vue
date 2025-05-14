@@ -36,12 +36,12 @@
 
         <form class="">
           <h4 class="mb-6 text-lg font-medium text-gray-800">
-            Importa report
+            {{ t('pages.dashboard.buttons.import') }}
           </h4>
 
           <div class="space-y-4">
             <p class="text-sm text-gray-800">
-              Importa il file dei report annunci da analizzare
+              {{ t('pages.dashboard.description') }}
             </p>          
 
             <div>
@@ -58,9 +58,9 @@
               variant="outline"
               :disabled="form.processing"
             >
-              Chiudi
+              {{ t('pages.dashboard.buttons.close') }}
             </Button>
-            <Button :disabled="!form.file || form.processing" @click="save">Importa</Button>
+            <Button :disabled="!form.file || form.processing" @click="save">{{ t('pages.dashboard.buttons.start') }}</Button>
           </div>          
         </form>        
       </div>
@@ -70,10 +70,13 @@
 
 <script setup>
 import { useForm } from '@inertiajs/vue3';
+import { useI18n } from 'vue-i18n'
 
 import Modal from '@/components/ui/Modal.vue'
 import FileInput from '@/components/forms/FormElements/FileInput.vue';
 import Button from '@/components/ui/Button.vue';
+
+const { t } = useI18n()
 
 const props = defineProps({
   show: Boolean

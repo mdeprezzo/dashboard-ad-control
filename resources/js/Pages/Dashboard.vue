@@ -3,9 +3,9 @@
     <div class="grid grid-cols-12 gap-4 md:gap-6">
       <div class="col-span-12">
         <div class="flex justify-between items-center mb-4">
-          <h2 class="text-xl font-semibold text-gray-800">Lista report</h2>
+          <h2 class="text-xl font-semibold text-gray-800">{{ t('pages.dashboard.title') }}</h2>
 
-          <Button @click="toggleImportModal">Importa report</Button>
+          <Button @click="toggleImportModal">{{ t('pages.dashboard.buttons.import') }}</Button>
         </div>
 
         <ComponentCard>
@@ -34,7 +34,7 @@
               <div class="flex items-center justify-end space-x-2">
                 <EyeIcon 
                   @click="show(item)"
-                  class="cursor-pointer hover:text-red-500 text-gray-700"
+                  class="cursor-pointer hover:text-blue-500 text-gray-700"
                 />
 
                 <TrashIcon 
@@ -83,23 +83,23 @@ const { t } = useI18n()
 
 const headers = ref([
   {
-    label: 'ID',
+    label: t('pages.dashboard.table.headers.id'),
     key: 'id'
   },
   {
-    label: 'CODICE',
+    label: t('pages.dashboard.table.headers.code'),
     key: 'code'
   },
   {
-    label: 'STATO',
+    label: t('pages.dashboard.table.headers.status'),
     key: 'status'
   },
   {
-    label: 'CASI APERTI',
+    label: t('pages.dashboard.table.headers.open_case'),
     key: 'pending_count'
   },    
   {
-    label: 'CASI CHIUSI',
+    label: t('pages.dashboard.table.headers.closed_case'),
     key: 'closed_count'
   },   
 ])

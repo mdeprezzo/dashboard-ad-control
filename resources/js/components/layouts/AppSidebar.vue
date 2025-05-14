@@ -219,6 +219,7 @@
 <script setup>
 import { ref, computed } from "vue";
 import { Link, usePage } from '@inertiajs/vue3'
+import { useI18n } from 'vue-i18n'
 
 import {
   GridIcon,
@@ -233,43 +234,45 @@ import {
 import BoxCubeIcon from "@/icons/BoxCubeIcon.vue";
 import { useSidebar } from "@/composables/useSidebar";
 
+const { t } = useI18n()
+
 const { isExpanded, isMobileOpen, isHovered, openSubmenu } = useSidebar();
 
 const facebookSettings = computed(() => usePage().props.facebookSettings)
 
 const menuGroups = [
   {
-    title: "Menu",
+    title: t('sidebar.menu.title'),
     items: [
       {
         icon: GridIcon,
-        name: "Dashboard",
+        name: t('sidebar.menu.items.dashboard'),
         path: "/",
       },
       {
         icon: ShopIcon,
-        name: "Venditori",
+        name: t('sidebar.menu.items.seller'),
         path: route('sellers.index'),
       },      
     ],
   },
   {
-    title: "Impostazioni",
+    title: t('sidebar.settings.title'),
     items: [
       {
         icon: MailIcon,
-        name: "Richiami",
+        name: t('sidebar.settings.items.reminder'),
         path: route('reminder-email-templates.index')
       },
       {
         icon: Facebook,
-        name: "Facebook",
+        name: t('sidebar.settings.items.facebook'),
         path: route('settings.facebook.show'),
         append: CircleFillIcon,
       },
       {
         icon: Stripe,
-        name: "Stripe",
+        name: t('sidebar.settings.items.stripe'),
         path: route('settings.stripe.show'),
       },
     ],

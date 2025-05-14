@@ -50,7 +50,7 @@
             </template>
             <template v-else>
               <tr>
-                <td class="px-4 py-4 whitespace-nowrap text-center text-gray-400" :colspan="headers.length + 1">Nessun dato trovato</td>
+                <td class="px-4 py-4 whitespace-nowrap text-center text-gray-400" :colspan="headers.length + 1">{{ t('labels.no_results') }}</td>
               </tr>
             </template>
           </tbody>
@@ -146,6 +146,7 @@
 <script setup>
 import { ref, computed, watch } from 'vue'
 import { cloneDeep, get } from 'lodash'
+import { useI18n } from 'vue-i18n'
 
 const props = defineProps({
   headers: Array,
@@ -157,6 +158,8 @@ const props = defineProps({
     default: true
   }
 })
+
+const { t } = useI18n()
 
 const emit = defineEmits(['change'])
 const innerLinks = computed(() => {

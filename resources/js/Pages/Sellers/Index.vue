@@ -3,7 +3,7 @@
     <div class="grid grid-cols-12 gap-4 md:gap-6">
       <div class="col-span-12">
         <div class="flex justify-between items-center mb-4">
-          <h2 class="text-xl font-semibold text-gray-800">Venditori</h2>
+          <h2 class="text-xl font-semibold text-gray-800">{{ t('pages.sellers.index.title') }}</h2>
         </div>
 
         <ComponentCard>
@@ -24,7 +24,7 @@
               <div class="flex items-center justify-end space-x-2">
                 <EyeIcon 
                   @click="show(item)"
-                  class="cursor-pointer hover:text-red-500 text-gray-700"
+                  class="cursor-pointer hover:text-blue-500 text-gray-700"
                 />
 
                 <TrashIcon 
@@ -67,19 +67,19 @@ const { t } = useI18n()
 
 const headers = ref([
   {
-    label: 'ID',
+    label: t('pages.sellers.index.table.headers.id'),
     key: 'id'
   },
   {
-    label: 'NOME',
+    label: t('pages.sellers.index.table.headers.name'),
     key: 'name'
   },
   {
-    label: 'NAZIONE',
+    label: t('pages.sellers.index.table.headers.country'),
     key: 'country'
   }, 
   {
-    label: 'N. ANNUNCI',
+    label: t('pages.sellers.index.table.headers.items_count'),
     key: 'items_count'
   },
 ])

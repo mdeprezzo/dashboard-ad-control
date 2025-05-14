@@ -7,5 +7,101 @@
       "payed": "Payed",
       "expired": "Expired"
     }
-  }
+  },
+
+  "fb_login": {
+    "statuses": {
+      "active": "Active",
+      "expired": "Expired"
+    }
+  },
+
+  "pages": {
+    "report": {
+      "index": {
+        "title": "Report {report_id}",
+        "search": "Cerca...",
+
+        "modal": {
+          "filter": {
+            "title": "Filtri",
+            "category_title": "Categoria",
+            "year_title": "Anno",
+            "seller_title": "Venditore",
+            "status_title": "Stato"
+          }
+        },
+
+        "table": {
+          "headers": {
+            "id": "ID",
+            "category": "CATEGORIA",
+            "platform": "PIATTAFORMA",
+            "platform_country": "NAZIONE PIATTAFORMA",
+            "platform_market": "MERCATO PIATTAFORMA",
+            "platform_type": "TIPOLOGIA PIATTAFORMA",
+            "fiscal_year": "ANNO",
+            "seller": "VENDITORE",
+            "status": "STATO"
+          }
+        }
+      }
+    },
+
+    "dashboard": {
+      "title": "Reports List",
+      "description": "Import the ad report file to analyze",
+
+      "buttons": {
+        "import": "Import",
+        "close": "Close",
+        "start": "Start"
+      },
+
+      "table": {
+        "headers": {
+          "id": "ID",
+          "code": "CODE",
+          "status": "STATUS",
+          "open_case": "OPEN CASES",
+          "closed_case": "CLOSED CASES"
+        }
+      },      
+      
+      "modal": {
+        "delete": {
+          "title": "Delete report?",
+          "message": "Are you sure you want to delete the report {report_id}?"
+        }
+      }
+    },
+
+    "login": {
+      "title": "Sign In",
+      "description": "Enter your email and password to sign in!",
+      "remember_me": "Keep me logged in",
+      "buttons": {
+        "login": "Sign In",
+        "forgot_password": "Forgot password?"
+      }
+    }
+  },
+
+  "sidebar": {
+    "menu": {
+      "title": "Menu",
+      "items": {
+        "dashboard": "Dashboard",
+        "seller": "Sellers"
+      }
+    },
+    "settings": {
+      "title": "Settings",
+      "items": {
+        "reminder": "Reminders",
+        "facebook": "Facebook",
+        "stripe": "Stripe"
+      }        
+    }
+  }  
 }

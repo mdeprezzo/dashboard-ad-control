@@ -1,6 +1,6 @@
 <template>
   <AdminLayout>
-    <PageBreadcrumb :pageTitle="`Report ${report.code}`" />
+    <PageBreadcrumb :pageTitle="t('pages.report.index.title', {report_id: report.code})" />
 
     <div class="grid grid-cols-12 gap-4 md:gap-6">
       <div class="col-span-12">
@@ -26,7 +26,7 @@
                 </button>
                 <input
                   type="text"
-                  placeholder="Cerca..."
+                  :placeholder="t('pages.report.index.search')"
                   v-model="searchQuery"
                   class="h-[42px] w-full rounded-lg border border-gray-300 bg-transparent py-2.5 pl-[42px] pr-4 text-sm text-gray-800 shadow-theme-xs placeholder:text-gray-400 focus:border-brand-300 focus:outline-hidden focus:ring-3 focus:ring-brand-500/10 xl:w-[300px]"
                 />
@@ -52,7 +52,7 @@
               <div class="flex items-center justify-between">
                 <EyeIcon 
                   @click="show(item)"
-                  class="cursor-pointer hover:text-red-500 text-gray-700"
+                  class="cursor-pointer hover:text-blue-500 text-gray-700"
                 />
 
                 <TrashIcon 
@@ -106,39 +106,39 @@ const { t } = useI18n()
 
 const headers = ref([
   {
-    label: 'ID',
+    label: t('pages.report.index.table.headers.id'),
     key: 'item_id'
   },
   {
-    label: 'CATEGORIA',
+    label: t('pages.report.index.table.headers.category'),
     key: 'product_detailed_category_model'
   },
   {
-    label: 'PIATTAFORMA',
+    label: t('pages.report.index.table.headers.platform'),
     key: 'platform'
   },
   {
-    label: 'NAZIONE PIATTAFORMA',
+    label: t('pages.report.index.table.headers.platform_country'),
     key: 'platform_country'
   },
   {
-    label: 'MERCATO PIATTAFORMA',
+    label: t('pages.report.index.table.headers.platform_market'),
     key: 'platform_market'
   },  
   {
-    label: 'TIPOLOGIA PIATTAFORMA',
+    label: t('pages.report.index.table.headers.platform_type'),
     key: 'platform_type'
   }, 
   {
-    label: 'ANNO',
+    label: t('pages.report.index.table.headers.fiscal_year'),
     key: 'fiscal_year'
   },      
   {
-    label: 'VENDITORE',
+    label: t('pages.report.index.table.headers.seller'),
     key: 'seller.name'
   },
   {
-    label: 'STATO',
+    label: t('pages.report.index.table.headers.status'),
     key: 'status'
   },  
 ])

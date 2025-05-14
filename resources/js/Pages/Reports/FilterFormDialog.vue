@@ -35,14 +35,14 @@
         </button>
 
         <h4 class="mb-6 text-lg font-medium text-gray-800">
-          Filtri
+          {{ t('pages.report.index.modal.filter.title') }}
         </h4>
 
         <form>
           <div class="-mx-2.5 flex flex-wrap gap-y-5">
             <div class="w-full px-2.5">
               <label class="mb-1.5 block text-sm font-medium text-gray-700">
-                Categoria
+                {{ t('pages.report.index.modal.filter.category_title') }}
               </label>
               <div class="relative z-20 bg-transparent">
                 <select
@@ -61,7 +61,7 @@
             
             <div class="w-full px-2.5">
               <label class="mb-1.5 block text-sm font-medium text-gray-700">
-                Anno
+                {{ t('pages.report.index.modal.filter.year_title') }}
               </label>
               <div class="relative z-20 bg-transparent">
                 <select
@@ -80,7 +80,7 @@
 
             <div class="w-full px-2.5">
               <label class="mb-1.5 block text-sm font-medium text-gray-700">
-                Venditore
+                {{ t('pages.report.index.modal.filter.seller_title') }}
               </label>
               <div class="relative z-40 bg-transparent">
                 <Select2Like 
@@ -94,7 +94,7 @@
 
             <div class="w-full px-2.5">
               <label class="mb-1.5 block text-sm font-medium text-gray-700">
-                Stato
+                {{ t('pages.report.index.modal.filter.status_title') }}
               </label>
               <div class="relative z-20 bg-transparent">
                 <select
@@ -120,9 +120,9 @@
             variant="outline"
             :disabled="form.processing"
           >
-            Reset
+            {{ t('pages.dashboard.buttons.reset') }}
           </Button>
-          <Button :disabled="form.processing" @click="apply">Conferma</Button>
+          <Button :disabled="form.processing" @click="apply">{{ t('pages.dashboard.buttons.confirm') }}</Button>
         </div>        
       </div>
     </template>

@@ -14,5 +14,145 @@
       "active": "Attivo",
       "expired": "Scaduto"
     }
+  },
+
+  "pages": {
+    "dashboard": {
+      "title": "Lista report",
+      "description": "Importa il file dei report annunci da analizzare",
+
+      "buttons": {
+        "import": "Importa report",
+        "close": "Chiudi",
+        "start": "Avvia",
+        "confirm": "Conferma",
+        "reset": "Reset"
+      },
+
+      "table": {
+        "headers": {
+          "id": "ID",
+          "code": "CODICE",
+          "status": "STATO",
+          "open_case": "CASI APERTI",
+          "closed_case": "CASI CHIUSI"
+        }
+      },      
+      
+      "modal": {
+        "delete": {
+          "title": "Eliminare segnalazione?",
+          "message": "Sei sicuro di voler eliminare la segnalazione {report_id}?"
+        }
+      }
+    },
+
+    "report": {
+      "index": {
+        "title": "Report {report_id}",
+        "search": "Cerca...",
+
+        "modal": {
+          "filter": {
+            "title": "Filtri",
+            "category_title": "Categoria",
+            "year_title": "Anno",
+            "seller_title": "Venditore",
+            "status_title": "Stato"
+          }
+        },
+
+        "table": {
+          "headers": {
+            "id": "ID",
+            "category": "CATEGORIA",
+            "platform": "PIATTAFORMA",
+            "platform_country": "NAZIONE PIATTAFORMA",
+            "platform_market": "MERCATO PIATTAFORMA",
+            "platform_type": "TIPOLOGIA PIATTAFORMA",
+            "fiscal_year": "ANNO",
+            "seller": "VENDITORE",
+            "status": "STATO",
+            "listing_url": "URL ANNUNCIO"
+          }
+        }
+      },
+
+      "show": {
+        "title": "Dettaglio report {report_id}",
+        "card": {
+          "detail": {
+            "title": "Dettagli annuncio"
+          },
+          "seller": {
+            "title": "Dettagli venditore"
+          },
+          "case_progess": {
+            "title": "Avanzamento pratica"
+          }
+        },
+
+        "table": {
+          "headers": {
+            "id": "ID",
+            "subject": "TITOLO",
+            "status": "STATO",
+            "send_at": "INVIATO IL",
+            "expired_at": "SCADENZA"
+          }
+        }
+      }
+    },
+
+    "sellers": {
+      "index": {
+        "title": "Venditori",
+
+        "table": {
+          "headers": {
+            "id": "ID",
+            "name": "NOME",
+            "country": "NAZIONE",
+            "items_count": "N. ANNUNCI"
+          }
+        }
+      },
+      
+      "show": {
+        "title": "Dettaglio venditore {name}"
+      }
+    },
+
+    "login": {
+      "title": "Accedi",
+      "description": "Inserisci la tua email e la tua password per accedere!",
+      "remember_me": "Ricordami",
+      "buttons": {
+        "login": "Login",
+        "forgot_password": "Password dimenticata?"
+      }
+    }
+  },
+
+  "sidebar": {
+    "menu": {
+      "title": "Menu",
+      "items": {
+        "dashboard": "Dashboard",
+        "seller": "Venditori"
+      }
+    },
+    "settings": {
+      "title": "Impostazioni",
+      "items": {
+        "reminder": "Richiami",
+        "facebook": "Facebook",
+        "stripe": "Stripe"
+      }        
+    }
+  },
+
+  "labels": {
+    "no_results": "Nessun dato trovato"
   }
 }

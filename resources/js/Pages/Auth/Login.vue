@@ -11,10 +11,10 @@
                   <h1
                     class="mb-2 font-semibold text-gray-800 text-title-sm dark:text-white/90 sm:text-title-md"
                   >
-                    Sign In
+                    {{ t('pages.login.title') }}
                   </h1>
                   <p class="text-sm text-gray-500 dark:text-gray-400">
-                    Enter your email and password to sign in!
+                    {{ t('pages.login.description') }}
                   </p>
                 </div>
                 <div>
@@ -133,13 +133,13 @@
                                 </span>
                               </div>
                             </div>
-                            Keep me logged in
+                            {{ t('pages.login.remember_me') }}
                           </label>
                         </div>
                         <Link
                           href="/reset-password"
                           class="text-sm text-brand-500 hover:text-brand-600 dark:text-brand-400"
-                          >Forgot password?</Link
+                          >{{ t('pages.login.buttons.forgot_password') }}</Link
                         >
                       </div>
                       <!-- Button -->
@@ -148,7 +148,7 @@
                           type="submit"
                           class="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
                         >
-                          Sign In
+                          {{ t('pages.login.buttons.login') }}
                         </button>
                       </div>
                     </div>
@@ -178,9 +178,13 @@
   
 <script setup lang="ts">
 import { ref } from 'vue'
+import { Link, useForm } from '@inertiajs/vue3'
+import { useI18n } from 'vue-i18n'
+
 import CommonGridShape from '@/components/common/CommonGridShape.vue'
 import FullScreenLayout from '@/components/layouts/FullScreenLayout.vue'
-import { Link, useForm } from '@inertiajs/vue3'
+
+const { t } = useI18n()
 
 const form = useForm({
   email: '',

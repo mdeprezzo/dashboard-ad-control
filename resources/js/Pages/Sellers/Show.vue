@@ -1,6 +1,6 @@
 <template>
   <AdminLayout>
-    <PageBreadcrumb :pageTitle="`Dettaglio venditore ${seller.name}`" />
+    <PageBreadcrumb :pageTitle="t('pages.sellers.show.title', { name: seller.name })" />
 
     <div class="grid grid-cols-1 gap-4 md:gap-6">
       <ComponentCard title="Dettagli venditore">
@@ -34,7 +34,7 @@
             <div class="flex items-center justify-between">
               <EyeIcon 
                 @click="show(item)"
-                class="cursor-pointer hover:text-red-500 text-gray-700"
+                class="cursor-pointer hover:text-blue-500 text-gray-700"
               />
 
               <TrashIcon 
@@ -46,6 +46,12 @@
         </BaseTable>        
       </ComponentCard>
     </div>
+
+    <ConfirmDeleteDialog 
+      :show="showConfirmDeleteModal"
+      @close="toggleConfirmDeleteModal"
+      :report="reportToDelete"
+    />    
   </AdminLayout>
 </template>
 
@@ -63,6 +69,7 @@ import PageBreadcrumb from '@/components/common/PageBreadcrumb.vue'
 import Badge from '@/components/ui/Badge.vue';
 import ComponentCard from '@/components/common/ComponentCard.vue'
 import BaseTable from '@/components/tables/basic-tables/BaseTable.vue';
+import ConfirmDeleteDialog from '@/Pages/Reports/ConfirmDeleteDialog.vue';
 
 const { t } = useI18n()
 
@@ -85,38 +92,38 @@ const getStatusColor = (item) => {
 }
 
 const headers = ref([
-  {
-    label: 'ID',
+{
+    label: t('pages.report.index.table.headers.id'),
     key: 'item_id'
   },
   {
-    label: 'CATEGORIA',
+    label: t('pages.report.index.table.headers.category'),
     key: 'product_detailed_category_model'
   },
   {
-    label: 'PIATTAFORMA',
+    label: t('pages.report.index.table.headers.platform'),
     key: 'platform'
   },
   {
-    label: 'NAZIONE PIATTAFORMA',
+    label: t('pages.report.index.table.headers.platform_country'),
     key: 'platform_country'
   },
   {
-    label: 'MERCATO PIATTAFORMA',
+    label: t('pages.report.index.table.headers.platform_market'),
     key: 'platform_market'
   },  
   {
-    label: 'TIPOLOGIA PIATTAFORMA',
+    label: t('pages.report.index.table.headers.platform_type'),
     key: 'platform_type'
   }, 
   {
-    label: 'ANNO',
+    label: t('pages.report.index.table.headers.fiscal_year'),
     key: 'fiscal_year'
-  },      
+  },
   {
-    label: 'STATO',
+    label: t('pages.report.index.table.headers.status'),
     key: 'status'
-  },  
+  },    
 ])
 
 const reportToDelete = ref({})

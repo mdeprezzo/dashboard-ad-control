@@ -1,29 +1,29 @@
 <template>
   <AdminLayout>
-    <PageBreadcrumb :pageTitle="`Dettaglio report ${reportItem.item_id }`" />
+    <PageBreadcrumb :pageTitle="t('pages.report.show.title', { report_id: reportItem.item_id})" />
 
     <div class="grid grid-cols-1 gap-4 md:gap-6">
       <ComponentCard>
         <template #header>
           <div class="flex justify-between items-center">
-            <h3 class="text-base font-medium text-gray-800">Dettagli annuncio</h3>
+            <h3 class="text-base font-medium text-gray-800">{{ t('pages.report.show.card.detail.title') }}</h3>
             <Badge :color="getStatusColor">{{ t(`reports.status.${reportItem.status ?? 'pending'}`) }}</Badge>
           </div>
         </template>
         <div class="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-7 2xl:gap-x-32">
           <div>
-            <p class="mb-2 text-xs leading-normal text-gray-500">Categoria</p>
+            <p class="mb-2 text-xs leading-normal text-gray-500">{{ t('pages.report.index.table.headers.category') }}</p>
             <p class="text-sm font-medium text-gray-800">{{ reportItem.product_detailed_category_model }}</p>
           </div>
 
           <div>
-            <p class="mb-2 text-xs leading-normal text-gray-500">Url annuncio</p>
+            <p class="mb-2 text-xs leading-normal text-gray-500">{{ t('pages.report.index.table.headers.listing_url') }}</p>
             <p class="text-sm font-medium text-gray-800"><a :href="reportItem.listing_url" target="_new" class="hover:text-blue-500">{{ reportItem.listing_url }}</a></p>
           </div>
 
           <div>
             <p class="mb-2 text-xs leading-normal text-gray-500">
-              Anno fiscale
+              {{ t('pages.report.index.table.headers.fiscal_year') }}
             </p>
             <p class="text-sm font-medium text-gray-800">
               {{ reportItem.fiscal_year }}
@@ -31,23 +31,23 @@
           </div>
 
           <div>
-            <p class="mb-2 text-xs leading-normal text-gray-500">Nazione piattaforma</p>
+            <p class="mb-2 text-xs leading-normal text-gray-500">{{ t('pages.report.index.table.headers.platform_country') }}</p>
             <p class="text-sm font-medium text-gray-800">{{ reportItem.platform_country }}</p>
           </div>
 
           <div>
-            <p class="mb-2 text-xs leading-normal text-gray-500">Piattaforma</p>
+            <p class="mb-2 text-xs leading-normal text-gray-500">{{ t('pages.report.index.table.headers.platform') }}</p>
             <p class="text-sm font-medium text-gray-800">{{ reportItem.platform_online_environment }}</p>
           </div>
 
           <div>
-            <p class="mb-2 text-xs leading-normal text-gray-500">Tipologia piattaforma</p>
+            <p class="mb-2 text-xs leading-normal text-gray-500">{{ t('pages.report.index.table.headers.platform_type') }}</p>
             <p class="text-sm font-medium text-gray-800">{{ reportItem.platform_type }}</p>
           </div>          
         </div>
       </ComponentCard>  
 
-      <ComponentCard title="Dettagli venditore">
+      <ComponentCard :title="t('pages.report.show.card.seller.title')">
         <h4
           class="mb-2 text-lg font-semibold text-center text-gray-800 xl:text-left"
         >
@@ -60,7 +60,7 @@
         </div>
       </ComponentCard>      
       
-      <ComponentCard title="Avanzamento pratica">
+      <ComponentCard :title="t('pages.report.show.card.case_progess.title')">
         <BaseTable 
           :headers="headers"
           :items="reminders" 
@@ -141,23 +141,23 @@ const getReminderStatusColor = (item) => {
 
 const headers = ref([
   {
-    label: 'ID',
+    label: t('pages.report.show.table.headers.id'),
     key: 'id'
   },
   {
-    label: 'Titolo',
+    label: t('pages.report.show.table.headers.subject'),
     key: 'subject'
   },  
   {
-    label: 'STATO',
+    label: t('pages.report.show.table.headers.status'),
     key: 'status'
   },  
   {
-    label: 'INVIATO IL',
+    label: t('pages.report.show.table.headers.send_at'),
     key: 'created_at'
   },   
   {
-    label: 'SCADENZA',
+    label: t('pages.report.show.table.headers.expired_at'),
     key: 'expired_at'
   },     
 ])
