@@ -8,7 +8,6 @@ class ReminderEmailTemplate extends Model
 {
     protected $fillable = [
         'title',
-        'subject',
         'body',
         'order',
         'price'

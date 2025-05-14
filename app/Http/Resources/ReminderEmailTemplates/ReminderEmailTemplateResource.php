@@ -17,7 +17,6 @@ class ReminderEmailTemplateResource extends JsonResource
         return [
             'id' => $this->id ?? null,
             'title' => $this->title ?? '',
-            'subject' => $this->subject ?? '',
             'body' => $this->body ?? '',
             'price' => $this->price ?? 0,
             'order' => $this->order ?? 0              

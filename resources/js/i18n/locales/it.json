@@ -123,6 +123,41 @@
       }
     },
 
+    "reminder_templates": {
+      "index": {
+        "title": "Lista template",
+        
+        "buttons": {
+          "add": "Nuovo template"
+        },
+
+        "modal": {
+          "delete": {
+            "title": "Eliminare template?",
+            "message": "Sei sicuro di voler eliminare il template {template}?"
+          }
+        }
+      },
+
+      "edit": {
+        "create": {
+          "title": "Nuovo template"
+        },
+        "update": {
+          "title": "Modifica template"
+        },
+
+        "labels": {
+          "title": "Titolo",
+          "base_price": "Prezzo base"
+        },
+
+        "buttons": {
+          "save": "Salva"
+        }
+      }
+    },
+
     "login": {
       "title": "Accedi",
       "description": "Inserisci la tua email e la tua password per accedere!",

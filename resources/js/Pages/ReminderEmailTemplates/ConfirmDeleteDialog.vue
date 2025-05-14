@@ -35,13 +35,11 @@
          </button>
 
         <h4 class="mb-6 text-lg font-medium text-gray-800">
-          Eliminare richiamo?
+          {{ t('pages.reminder_templates.index.modal.delete.title') }}
         </h4>
 
         <div class="space-y-4">
-          <p class="text-sm text-gray-800">
-            Sei sicuro di voler eliminare il template <strong>{{item.title}}</strong>?
-          </p>
+          <p class="text-sm text-gray-800" v-html="t('pages.reminder_templates.index.modal.delete.message', { template: `<strong>${item.title}</strong>` })"></p>
         </div>
 
         <div class="flex items-center justify-end w-full gap-3 mt-6">
@@ -50,9 +48,9 @@
             variant="outline"
             :disabled="form.processing"
           >
-            Chiudi
+            {{ t('pages.dashboard.buttons.close') }}
           </Button>
-          <Button :disabled="form.processing" @click="remove" class="bg-error-500 text-white hover:bg-error-500/15">Conferma</Button>
+          <Button :disabled="form.processing" @click="remove" class="bg-error-500 text-white hover:bg-error-500/15">{{ t('pages.dashboard.buttons.confirm') }}</Button>
         </div>        
       </div>
     </template>
@@ -61,6 +59,7 @@
 
 <script setup>
 import { useForm } from '@inertiajs/vue3';
+import { useI18n } from 'vue-i18n'
 
 import Modal from '@/components/ui/Modal.vue'
 import Button from '@/components/ui/Button.vue';
@@ -70,6 +69,8 @@ const props = defineProps({
   show: Boolean
 })
 const emit = defineEmits(['close', 'success']);
+
+const { t } = useI18n()
 
 const form = useForm({})
 

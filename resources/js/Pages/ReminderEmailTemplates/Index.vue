@@ -1,6 +1,6 @@
 <template>
   <AdminLayout>
-    <PageBreadcrumb pageTitle="Lista template" />
+    <PageBreadcrumb :pageTitle="t('pages.reminder_templates.index.title')" />
 
     <div class="grid gap-4">
       <div class="flex justify-end">
@@ -8,7 +8,7 @@
           :href="route('reminder-email-templates.create')" 
           class="inline-flex items-center justify-center font-medium gap-2 rounded-lg transition px-5 py-3.5 text-sm bg-brand-500 text-white shadow-theme-xs hover:bg-brand-600 disabled:bg-brand-300"
         >
-          Nuovo template
+          {{ t('pages.reminder_templates.index.buttons.add') }}
         </Link>
       </div>
 
@@ -35,7 +35,6 @@
                     <p class="-mt-0.5 text-base text-gray-800">
                       {{ element.title }}
                     </p>
-                    <p class="text-sm text-gray-400">{{ element.subject }}</p>
                   </div>
                 </label>
               </div>
@@ -61,6 +60,7 @@
 <script setup lang="ts">
 import { useForm, usePage, Link, router } from '@inertiajs/vue3';
 import { computed, ref, watch } from 'vue';
+import { useI18n } from 'vue-i18n'
 import draggable from 'vuedraggable'
 import {
   CheckIcon,
@@ -103,6 +103,8 @@ type ReminderEmailTemplates = {
   to: Number,
   total: Number,
 }
+
+const { t } = useI18n()
 
 const reminderEmailTemplates = computed<ReminderEmailTemplates>(() => usePage().props.reminderEmailTemplates as ReminderEmailTemplates)
 
