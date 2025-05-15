@@ -22,6 +22,7 @@ jobs:
         run: |
           npm install
           npm run build
+
       - name: Set up SSH
         uses: webfactory/ssh-agent@v0.7.0
         with:
@@ -30,3 +31,13 @@ jobs:
       - name: Sync files to Cloudways
         run: |
           rsync -avz --exclude="node_modules" --exclude=".git" ./ master_uennnbhhhp@167.172.169.151:/home/master/applications/gyzzkzgfbs/public_html/
+
+      - name: Run migrations and cache commands on Cloudways
+        run: |
+          ssh master_uennnbhhhp@167.172.169.151 << 'EOF'
+            cd /home/master/applications/gyzzkzgfbs/public_html/
+            php artisan migrate --force
+            php artisan cache:clear
+            php artisan config:cache
+          EOF
+
