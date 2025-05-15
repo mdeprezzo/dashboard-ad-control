@@ -34,7 +34,6 @@
         @routes        
 
         <!-- Scripts -->
-        @routes
         @vite(['resources/js/app.ts', "resources/js/Pages/{$page['component']}.vue"])
         @inertiaHead
     </head>

@@ -5,7 +5,6 @@ import { createInertiaApp } from '@inertiajs/vue3';
 import { i18n, loadLocaleMessages } from './i18n/locales'
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { createApp, DefineComponent, h } from 'vue';
-import { ZiggyVue } from 'ziggy-js';
 
 import store from '@/store'
 
@@ -34,7 +33,7 @@ loadLocaleMessages(i18n, 'it').then(() => {
             .use(store)
             .use(plugin)
             .use(i18n)
-            .use(ZiggyVue)
+            .mixin({ methods: { route } })
             .mount(el);
         },
         progress: {
