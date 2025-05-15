@@ -26,7 +26,7 @@ jobs:
       - name: Set up SSH
         uses: webfactory/ssh-agent@v0.7.0
         with:
-          ssh-private-key: ${{ secrets.CLOUDWAYS_SSH_KEY }}
+          ssh-private-key: ${{ vars.CLOUDWAYS_SSH_KEY }}
 
       - name: Sync files to Cloudways
         run: |
