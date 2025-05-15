@@ -1,0 +1,32 @@
+name: Build and Deploy to Cloudways
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install dependencies and build assets
+        run: |
+          npm install
+          npm run build
+      - name: Set up SSH
+        uses: webfactory/ssh-agent@v0.7.0
+        with:
+          ssh-private-key: ${{ secrets.CLOUDWAYS_SSH_KEY }}
+
+      - name: Sync files to Cloudways
+        run: |
+          rsync -avz --exclude="node_modules" --exclude=".git" ./ master_uennnbhhhp@167.172.169.151:/home/master/applications/gyzzkzgfbs/public_html/
