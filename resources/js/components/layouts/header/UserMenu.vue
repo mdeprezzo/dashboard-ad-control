@@ -68,11 +68,7 @@ const user = computed(() => usePage().props.user)
 const dropdownOpen = ref(false)
 const dropdownRef = ref(null)
 
-const menuItems = [
-  { href: '/profile', icon: UserCircleIcon, text: 'Edit profile' },
-  { href: '/chat', icon: SettingsIcon, text: 'Account settings' },
-  { href: '/profile', icon: InfoCircleIcon, text: 'Support' },
-]
+const menuItems = []
 
 const toggleDropdown = () => {
   dropdownOpen.value = !dropdownOpen.value

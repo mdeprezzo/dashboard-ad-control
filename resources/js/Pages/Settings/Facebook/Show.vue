@@ -1,13 +1,13 @@
 <template>
   <AdminLayout>
-    <PageBreadcrumb pageTitle="Impostazioni facebook" />
+    <PageBreadcrumb :pageTitle="t('pages.settings.facebook.title')" />
 
     <div class="flex md:justify-end mb-4">
-      <Button @click="save" :disabled="form.processing">Salva</Button>      
+      <Button @click="save" :disabled="form.processing">{{ t('pages.reminder_templates.edit.buttons.save') }}</Button>      
     </div>
 
     <div class="grid grid-cols-1 gap-4 md:gap-6">
-      <ComponentCard title="Dettagli account">
+      <ComponentCard :title="t('pages.settings.facebook.subtitle')">
         <div class="grid md:grid-cols-2 grid-cols-1 gap-4">
           <div class="space-y-4">
             <div class="w-full xl:w-1/2">
@@ -83,7 +83,7 @@
 
             <div class="w-full xl:w-1/2">
               <div>
-                <p class="mb-2 text-xs leading-normal text-gray-500">Stato login</p>
+                <p class="mb-2 text-xs leading-normal text-gray-500">{{ t('labels.login_status') }}</p>
                 <Badge :color="getStatusColor()"><span v-if="form.status">{{ t('fb_login.statuses.active') }}</span><span v-else>{{ t('fb_login.statuses.expired') }}</span></Badge>
               </div>
             </div>            

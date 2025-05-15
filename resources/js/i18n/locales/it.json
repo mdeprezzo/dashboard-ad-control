@@ -158,6 +158,17 @@
       }
     },
 
+    "settings": {
+      "facebook": {
+        "title": "Impostazioni Facebook",
+        "subtitle": "Dettagli account"
+      },
+
+      "stripe": {
+        "title": "Impostazioni Stripe"
+      }
+    },
+
     "login": {
       "title": "Accedi",
       "description": "Inserisci la tua email e la tua password per accedere!",
@@ -188,6 +199,7 @@
   },
 
   "labels": {
-    "no_results": "Nessun dato trovato"
+    "no_results": "Nessun dato trovato",
+    "login_status": "Stato login"
   }
 }

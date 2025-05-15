@@ -3,11 +3,11 @@
     <PageBreadcrumb pageTitle="Impostazioni stripe" />
 
     <div class="flex md:justify-end mb-4">
-      <Button @click="save" :disabled="form.processing">Salva</Button>      
+      <Button @click="save" :disabled="form.processing">{{ t('pages.reminder_templates.edit.buttons.save') }}</Button>      
     </div>
 
     <div class="grid grid-cols-1 gap-4 md:gap-6">
-      <ComponentCard title="Dettagli account">
+      <ComponentCard :title="t('pages.settings.facebook.subtitle')">
         <div class="grid md:grid-cols-2 grid-cols-1 gap-4">
           <div class="space-y-4">
             <div class="w-full xl:w-1/2">

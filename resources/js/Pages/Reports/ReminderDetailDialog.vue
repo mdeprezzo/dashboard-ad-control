@@ -47,7 +47,7 @@
             variant="outline"
             :disabled="form.processing"
           >
-            Chiudi
+            {{ t('pages.dashboard.buttons.close') }}
           </Button>
         </div>        
       </div>
@@ -57,6 +57,7 @@
 
 <script setup>
 import { useForm } from '@inertiajs/vue3';
+import { useI18n } from 'vue-i18n'
 
 import Modal from '@/components/ui/Modal.vue'
 import Button from '@/components/ui/Button.vue';
@@ -66,6 +67,8 @@ const props = defineProps({
   show: Boolean
 })
 const emit = defineEmits(['close']);
+
+const { t } = useI18n()
 
 const form = useForm({})
 
