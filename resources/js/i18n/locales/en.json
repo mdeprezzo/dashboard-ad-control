@@ -2,9 +2,9 @@
   "reports": {
     "status": {
       "removed": "Removed",
-      "active": "Open",
-      "pending": "Pending",
-      "payed": "Payed",
+      "active": "Active",
+      "pending": "Processing",
+      "payed": "Paid",
       "expired": "Expired"
     }
   },
@@ -17,45 +17,16 @@
   },
 
   "pages": {
-    "report": {
-      "index": {
-        "title": "Report {report_id}",
-        "search": "Cerca...",
-
-        "modal": {
-          "filter": {
-            "title": "Filtri",
-            "category_title": "Categoria",
-            "year_title": "Anno",
-            "seller_title": "Venditore",
-            "status_title": "Stato"
-          }
-        },
-
-        "table": {
-          "headers": {
-            "id": "ID",
-            "category": "CATEGORIA",
-            "platform": "PIATTAFORMA",
-            "platform_country": "NAZIONE PIATTAFORMA",
-            "platform_market": "MERCATO PIATTAFORMA",
-            "platform_type": "TIPOLOGIA PIATTAFORMA",
-            "fiscal_year": "ANNO",
-            "seller": "VENDITORE",
-            "status": "STATO"
-          }
-        }
-      }
-    },
-
     "dashboard": {
-      "title": "Reports List",
-      "description": "Import the ad report file to analyze",
+      "title": "Report list",
+      "description": "Upload report file and cases to be processed",
 
       "buttons": {
-        "import": "Import",
+        "import": "Upload report",
         "close": "Close",
-        "start": "Start"
+        "start": "Start",
+        "confirm": "Confirm",
+        "reset": "Reset"
       },
 
       "table": {
@@ -76,13 +47,135 @@
       }
     },
 
+    "report": {
+      "index": {
+        "title": "Report {report_id}",
+        "search": "Search...",
+
+        "modal": {
+          "filter": {
+            "title": "Filters",
+            "category_title": "Category",
+            "year_title": "Year",
+            "seller_title": "Seller",
+            "status_title": "Status"
+          }
+        },
+
+        "table": {
+          "headers": {
+            "id": "ID",
+            "category": "CATEGORY",
+            "platform": "PLATFORM",
+            "platform_country": "PLATFORM COUNTRY",
+            "platform_market": "PLATFORM MARKET",
+            "platform_type": "PLATFORM TYPE",
+            "fiscal_year": "YEAR",
+            "seller": "SELLER",
+            "status": "STATUS",
+            "listing_url": "LISTING URL"
+          }
+        }
+      },
+
+      "show": {
+        "title": "Report detail {report_id}",
+        "card": {
+          "detail": {
+            "title": "Listing details"
+          },
+          "seller": {
+            "title": "Seller details"
+          },
+          "case_progess": {
+            "title": "Progress"
+          }
+        },
+
+        "table": {
+          "headers": {
+            "id": "ID",
+            "subject": "TITLE",
+            "status": "STATUS",
+            "send_at": "SENT ON",
+            "expired_at": "DEADLINE"
+          }
+        }
+      }
+    },
+
+    "sellers": {
+      "index": {
+        "title": "Sellers",
+
+        "table": {
+          "headers": {
+            "id": "ID",
+            "name": "NAME",
+            "country": "COUNTRY",
+            "items_count": "TOTAL LISTINGS"
+          }
+        }
+      },
+      
+      "show": {
+        "title": "Seller details {name}"
+      }
+    },
+
+    "reminder_templates": {
+      "index": {
+        "title": "Template list",
+        
+        "buttons": {
+          "add": "New template"
+        },
+
+        "modal": {
+          "delete": {
+            "title": "Delete template?",
+            "message": "Are you sure you want to delete the template {template}?"
+          }
+        }
+      },
+
+      "edit": {
+        "create": {
+          "title": "New template"
+        },
+        "update": {
+          "title": "Edit template"
+        },
+
+        "labels": {
+          "title": "Title",
+          "base_price": "Amount"
+        },
+
+        "buttons": {
+          "save": "Save"
+        }
+      }
+    },
+
+    "settings": {
+      "facebook": {
+        "title": "Facebook settings",
+        "subtitle": "Account details"
+      },
+
+      "stripe": {
+        "title": "Stripe settings"
+      }
+    },
+
     "login": {
-      "title": "Sign In",
-      "description": "Enter your email and password to sign in!",
-      "remember_me": "Keep me logged in",
+      "title": "Log in",
+      "description": "To log in please provide your email and password.",
+      "remember_me": "Remember me",
       "buttons": {
-        "login": "Sign In",
-        "forgot_password": "Forgot password?"
+        "login": "Login",
+        "forgot_password": "Forgot your password?"
       }
     }
   },
@@ -98,10 +191,15 @@
     "settings": {
       "title": "Settings",
       "items": {
-        "reminder": "Reminders",
+        "reminder": "Warnings",
         "facebook": "Facebook",
         "stripe": "Stripe"
       }        
     }
-  }  
+  },
+
+  "labels": {
+    "no_results": "No results",
+    "login_status": "Login status"
+  }
 }

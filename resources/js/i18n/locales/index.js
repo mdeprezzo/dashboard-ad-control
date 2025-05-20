@@ -6,7 +6,7 @@ import { createI18n } from 'vue-i18n'
 export const SUPPORT_LOCALES = ['it', 'en']
 
 export function setupI18n() {
-  const options = { locale: 'it', legacy: false }
+  const options = { locale: 'en', legacy: false }
   const i18n = createI18n(options)
   setI18nLanguage(i18n, options.locale)
   return i18n

@@ -13,7 +13,7 @@ import SidebarProvider from '@/components/layouts/SidebarProvider.vue'
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
-loadLocaleMessages(i18n, 'it').then(() => {
+loadLocaleMessages(i18n, 'en').then(() => {
     createInertiaApp({
         title: (title) => `${title} - ${appName}`,
         resolve: (name) =>
