@@ -26,6 +26,7 @@
     "vue-tsc": "^2.0.24"
   },
   "dependencies": {
+    "@stripe/stripe-js": "^7.4.0",
     "@tiptap/extension-highlight": "^2.11.7",
     "@tiptap/extension-image": "^2.11.7",
     "@tiptap/extension-link": "^2.11.7",

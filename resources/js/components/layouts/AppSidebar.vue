@@ -23,7 +23,7 @@
         <img
           v-if="isExpanded || isHovered || isMobileOpen"
           class="hidden"
-          src="/images/logo/under_armour_logo_white.svg"
+          src="/images/logo/kalliope_logo.png"
           alt="Logo"
           width="150"
           height="40"
@@ -31,14 +31,14 @@
         <img
           v-if="isExpanded || isHovered || isMobileOpen"
           class="block"
-          src="/images/logo/under_armour_logo_white.svg"
+          src="/images/logo/kalliope_logo.png"
           alt="Logo"
           width="150"
           height="40"
         />
         <img
           v-else
-          src="/images/logo/under_armour_logo_white.svg"
+          src="/images/logo/kalliope_logo.png"
           alt="Logo"
           width="32"
           height="32"

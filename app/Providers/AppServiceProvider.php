@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use Stripe\Stripe;
+use App\Settings\StripeSettings;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -30,5 +32,12 @@ class AppServiceProvider extends ServiceProvider
         });        
 
         JsonResource::withoutWrapping();
+
+        // Recupera i settings tramite Spatie
+        $paymentSettings = app(StripeSettings::class);
+
+        if (!empty($paymentSettings->stripe_secret)) {
+            Stripe::setApiKey($paymentSettings->stripe_secret);
+        }        
     }
 }
