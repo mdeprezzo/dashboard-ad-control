@@ -140,9 +140,14 @@ const initStripe = async () => {
 
   stripe.value = await loadStripe(settings.value.stripe_key);
 
+  let paymentIntentId = localStorage.getItem('paymentIntentId') ?? null;
+
   const response = await axios.post(route('api.payment.create'), {
-    price: reportReminderEmail.value.template.price
+    price: reportReminderEmail.value.template.price,
+    paymentIntentId
   });
+
+  localStorage.setItem('paymentIntentId', response.data.paymentIntent);
 
   elements.value = stripe.value.elements({clientSecret: response.data.clientSecret});
   const paymentElement = elements.value.create('payment');

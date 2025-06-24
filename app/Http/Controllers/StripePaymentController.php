@@ -13,20 +13,28 @@ class StripePaymentController extends Controller
      */
     public function __invoke(Request $request)
     {
+        $paymentIntent = null;
+
         try {
+            $paymentIntent = PaymentIntent::retrieve(id: $request->get('paymentIntentId'));
+            if ($paymentIntent->status !== 'requires_payment_method') {
+                $paymentIntent = PaymentIntent::create([
+                    'payment_method_types' => ['card'],
+                    'amount' => intval($request->get('price') * 100),
+                    'currency' => 'eur',
+                ]);
+            }
+        } catch (Exception $e) {
             $paymentIntent = PaymentIntent::create([
                 'payment_method_types' => ['card'],
                 'amount' => intval($request->get('price') * 100),
                 'currency' => 'eur',
             ]);
-
-            return response()->json([
-                'clientSecret' => $paymentIntent->client_secret,
-            ]);
-        } catch (Exception $e) {
-            return response()->json([
-                'error' => $e->getMessage(),
-            ], 500);
         }
+
+        return response()->json([
+            'paymentIntent' => $paymentIntent->id,
+            'clientSecret' => $paymentIntent->client_secret,
+        ]);
     }
 }
