@@ -100,7 +100,9 @@
             "send_at": "SENT ON",
             "expired_at": "DEADLINE"
           }
-        }
+        },
+
+        "payment_page": "Go to the payment page"
       }
     },
 

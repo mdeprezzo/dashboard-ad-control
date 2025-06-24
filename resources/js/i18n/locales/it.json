@@ -100,7 +100,9 @@
             "send_at": "INVIATO IL",
             "expired_at": "SCADENZA"
           }
-        }
+        },
+        
+        "payment_page": "Vai alla pagina di pagamento"
       }
     },
 

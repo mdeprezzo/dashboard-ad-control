@@ -43,7 +43,13 @@
           <div>
             <p class="mb-2 text-xs leading-normal text-gray-500">{{ t('pages.report.index.table.headers.platform_type') }}</p>
             <p class="text-sm font-medium text-gray-800">{{ reportItem.platform_type }}</p>
-          </div>          
+          </div>   
+
+          <template v-if="paymentUrl">
+            <div>
+              <Button @click="paymentPage(paymentUrl)">{{ t('pages.report.show.payment_page') }}</Button>
+            </div>       
+          </template>
         </div>
       </ComponentCard>  
 
@@ -89,7 +95,7 @@
 </template>
 
 <script setup>
-import { router, useForm, usePage } from '@inertiajs/vue3';
+import { router, useForm, usePage, Link } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n'
 import dayjs from 'dayjs';
@@ -110,6 +116,7 @@ const { t } = useI18n()
 const report = computed(() => usePage().props.report)
 const reportItem = computed(() => usePage().props.reportItem)
 const reminders = computed(() => usePage().props.reminders)
+const paymentUrl = computed(() => usePage().props.paymentUrl)
 
 const form = useForm({})
 
@@ -176,5 +183,9 @@ const showReminderModal = ref(false)
 const toggleReminderModal = (item) => {
   selectedReminder.value = item
   showReminderModal.value = !showReminderModal.value
+}
+
+const paymentPage = (url) => {
+  router.visit(url)
 }
 </script>
