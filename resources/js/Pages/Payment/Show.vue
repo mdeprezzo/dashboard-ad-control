@@ -84,7 +84,7 @@
                 </div>
               </div>
               
-              <div v-show="!isLoading" class="md:max-w-3xl mx-auto">
+              <div class="md:max-w-3xl mx-auto">
                 <form
                   id="payment-form"
                 >
