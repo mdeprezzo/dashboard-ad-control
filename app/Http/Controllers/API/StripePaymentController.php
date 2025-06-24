@@ -1,10 +1,11 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\API;
 
 use Exception;
 use Stripe\PaymentIntent;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
 
 class StripePaymentController extends Controller
 {

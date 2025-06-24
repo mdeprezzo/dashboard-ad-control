@@ -83,11 +83,10 @@
                   </p>
                 </div>
               </div>
-
-              <div class="md:max-w-3xl mx-auto">
+              
+              <div v-show="!isLoading" class="md:max-w-3xl mx-auto">
                 <form
                   id="payment-form"
-                  @submit.prevent="handleSubmit"
                 >
                   <div id="link-authentication-element" />
                   <div id="payment-element" />
@@ -95,6 +94,7 @@
                     <Button
                       id="submit"
                       :disabled="isLoading"
+                      @click="handleSubmit"
                     >
                       Pay now
                     </Button>
@@ -138,7 +138,7 @@ onMounted(() => {
 const initStripe = async () => {
   if (!settings.value.stripe_key) return
 
-  stripe.value = await loadStripe(settings.value.stripe_key);
+  stripe.value = await loadStripe(settings.value.stripe_key, { locale: 'en' });
 
   let paymentIntentId = localStorage.getItem('paymentIntentId') ?? null;
 
@@ -167,7 +167,7 @@ const handleSubmit = async () => {
   isLoading.value = true;
 
   const { error } = await stripe.value.confirmPayment({
-    elements,
+    elements: elements.value,
     confirmParams: {
       return_url: `${window.location.origin}/return`
     }
